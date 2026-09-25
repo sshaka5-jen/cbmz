@@ -145,3 +145,52 @@ export function analyzeBytes(buffer) {
   const lineEndings = crlf > 0 && lf > 0 ? 'mixed' : crlf > 0 ? 'crlf' : lf > 0 ? 'lf' : 'none';
   return { encoding, validUtf8, hasBom, lineEndings, text };
 }
+
+/** Extract the corpus body timestamp and its year for cross-checking the filename year. */
+export function extractBodyMetadata(text) {
+  const match = /更新时间[：:]\s*(20\d{2})年(\d{2})月(\d{2})日(\d{2})时(\d{2})分(\d{2})秒/.exec(text);
+  if (!match) return { updatedAt: null, bodyYear: null };
+  return {
+    updatedAt: `${match[1]}-${match[2]}-${match[3]}T${match[4]}:${match[5]}:${match[6]}`,
+    bodyYear: Number(match[1]),
+  };
+}
+
+/** Build the inventory entry for one file. */
+export function inspectFile(filename, buffer, absolutePath, rootPath = DEFAULT_ROOT) {
+  const parsed = parseCorpusFilename(filename);
+  const { encoding, validUtf8, hasBom, lineEndings, text } = analyzeBytes(buffer);
+  const { updatedAt, bodyYear } = extractBodyMetadata(text);
+  const filenameUnicode = detectSuspiciousUnicode(filename);
+  const contentUnicode = detectSuspiciousUnicode(text);
+
+  return {
+    filename,
+    relativePath: absolutePath ? relative(resolve(rootPath), absolutePath).split(sep).join('/') : filename,
+    sizeBytes: buffer.length,
+    sha256: createDigest(buffer),
+    encoding,
+    validUtf8,
+    hasBom,
+    lineEndings,
+    ...parsed,
+    bodyYear,
+    updatedAt,
+    yearMismatch: parsed.detectedYear !== null && bodyYear !== null && parsed.detectedYear !== bodyYear,
+    suspiciousUnicode: {
+      filename: filenameUnicode,
+      content: contentUnicode,
+      totalOccurrences: [...filenameUnicode, ...contentUnicode].reduce((sum, item) => sum + item.count, 0),
+    },
+    isDuplicateStem: false,
+  };
+}
+
+function createDigest(buffer) {
+  return createHash('sha256').update(buffer).digest('hex');
+}
+
+/**
+ * Generate the full deterministic inventory for a corpus directory.
+ * @param {string} rootPath
+ */
