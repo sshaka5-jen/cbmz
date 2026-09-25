@@ -1,0 +1,75 @@
+#!/usr/bin/env node
+/**
+ * Corpus inventory generator for the flat Markdown archive.
+ *
+ * Scans a directory of .md files and produces a deterministic JSON inventory
+ * describing file size, encoding, line endings, detected year, source, title,
+ * duplicate stems, and suspicious Unicode characters.
+ *
+ * Usage:
+ *   node scripts/inventory-corpus.mjs [--root <dir>] [--out <file>] [--check] [--quiet]
+ */
+import { createHash } from 'node:crypto';
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, existsSync } from 'node:fs';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const SCHEMA_VERSION = '1.0.0';
+
+const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const DEFAULT_OUT = join(DEFAULT_ROOT, 'data', 'corpus-inventory.json');
+const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+const LOOSE_UTF8_DECODER = new TextDecoder('utf-8', { fatal: false, ignoreBOM: true });
+
+/** Unicode ranges that indicate obfuscation, invisible formatting, or corruption. */
+const SUSPICIOUS_RULES = [
+  { id: 'bom', label: 'byte-order-mark / zero-width-no-break-space', test: (cp) => cp === 0xfeff },
+  { id: 'replacement', label: 'unicode-replacement-character', test: (cp) => cp === 0xfffd },
+  { id: 'combining', label: 'combining-diacritical-mark', test: (cp) => cp >= 0x0300 && cp <= 0x036f },
+  { id: 'zero-width', label: 'zero-width-or-soft-hyphen', test: (cp) => [0x00ad, 0x200b, 0x200c, 0x200d, 0x2060].includes(cp) },
+  { id: 'math-alphanumeric', label: 'mathematical-alphanumeric-symbol', test: (cp) => cp >= 0x1d400 && cp <= 0x1d7ff },
+  { id: 'confusable', label: 'greek-or-cyrillic-homoglyph', test: (cp) => (cp >= 0x0370 && cp <= 0x03ff) || (cp >= 0x0400 && cp <= 0x04ff) },
+  { id: 'private-use', label: 'private-use-character', test: (cp) => cp >= 0xe000 && cp <= 0xf8ff },
+  { id: 'control', label: 'unexpected-control-character', test: (cp) => cp < 0x20 && cp !== 0x09 && cp !== 0x0a && cp !== 0x0d },
+];
+
+export class InventoryError extends Error {
+  constructor(message, code = 'INVENTORY_ERROR', cause) {
+    super(message, { cause });
+    this.name = 'InventoryError';
+    this.code = code;
+  }
+}
+
+/**
+ * Return suspicious Unicode code points found in a string with occurrence counts.
+ * @param {string} text
+ * @returns {Array<{codePoint: string, char: string, category: string, label: string, count: number}>}
+ */
+export function detectSuspiciousUnicode(text) {
+  if (typeof text !== 'string') {
+    throw new InventoryError('detectSuspiciousUnicode expects a string', 'INVALID_INPUT');
+  }
+  const counts = new Map();
+  for (const char of text) {
+    const cp = char.codePointAt(0);
+    const rule = SUSPICIOUS_RULES.find((candidate) => candidate.test(cp));
+    if (!rule) continue;
+    const key = `${rule.id}:${cp}`;
+    const previous = counts.get(key);
+    if (previous) {
+      previous.count += 1;
+    } else {
+      counts.set(key, {
+        codePoint: `U+${cp.toString(16).toUpperCase().padStart(4, '0')}`,
+        char,
+        category: rule.id,
+        label: rule.label,
+        count: 1,
+      });
+    }
+  }
+  return [...counts.values()].sort(
+    (a, b) => b.count - a.count || a.codePoint.localeCompare(b.codePoint),
+  );
+}
