@@ -194,3 +194,114 @@ function createDigest(buffer) {
  * Generate the full deterministic inventory for a corpus directory.
  * @param {string} rootPath
  */
+export function buildInventory(rootPath = DEFAULT_ROOT) {
+  const root = resolve(rootPath);
+  if (!existsSync(root)) {
+    throw new InventoryError(`Corpus root does not exist: ${root}`, 'ROOT_NOT_FOUND');
+  }
+  if (!statSync(root).isDirectory()) {
+    throw new InventoryError(`Corpus root is not a directory: ${root}`, 'ROOT_NOT_DIRECTORY');
+  }
+
+  const entries = readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.md'))
+    .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'));
+
+  if (entries.length === 0) {
+    throw new InventoryError(`No Markdown files found in: ${root}`, 'EMPTY_CORPUS');
+  }
+
+  const files = entries.map((entry) => {
+    const absolutePath = join(root, entry.name);
+    try {
+      return inspectFile(entry.name, readFileSync(absolutePath), absolutePath, root);
+    } catch (cause) {
+      throw new InventoryError(`Failed to inspect ${entry.name}: ${cause.message}`, 'FILE_READ_ERROR', cause);
+    }
+  });
+
+  const byStem = new Map();
+  const byNormalizedStem = new Map();
+  for (const file of files) {
+    if (!byStem.has(file.stem)) byStem.set(file.stem, []);
+    byStem.get(file.stem).push(file.filename);
+    if (!byNormalizedStem.has(file.normalizedStem)) byNormalizedStem.set(file.normalizedStem, []);
+    byNormalizedStem.get(file.normalizedStem).push(file.filename);
+  }
+
+  const duplicateStemGroups = [...byNormalizedStem.entries()]
+    .filter(([, names]) => names.length > 1)
+    .map(([key, names]) => {
+      const sorted = names.sort();
+      const exactNames = sorted.filter((name) => (byStem.get(name.replace(/\.md$/i, '')) || []).length > 1);
+      return {
+        normalizedStem: key,
+        count: sorted.length,
+        exactStemMatch: exactNames.length > 1,
+        filenames: sorted,
+      };
+    })
+    .sort((a, b) => a.normalizedStem.localeCompare(b.normalizedStem));
+
+  const duplicateStemSet = new Set(duplicateStemGroups.flatMap((group) => group.filenames));
+  for (const file of files) {
+    file.isDuplicateStem = duplicateStemSet.has(file.filename);
+  }
+
+  const distribution = (pick) => {
+    const counts = new Map();
+    for (const file of files) {
+      const key = pick(file);
+      if (key === null || key === undefined) continue;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return Object.fromEntries([...counts.entries()].sort((a, b) => a[0] - b[0] || String(a[0]).localeCompare(String(b[0]))));
+  };
+
+  const unicodeSummary = new Map();
+  for (const file of files) {
+    for (const item of [...file.suspiciousUnicode.filename, ...file.suspiciousUnicode.content]) {
+      const key = `${item.codePoint} ${item.label}`;
+      const prev = unicodeSummary.get(key) || { codePoint: item.codePoint, label: item.label, category: item.category, fileCount: 0, occurrences: 0 };
+      prev.fileCount += 1;
+      prev.occurrences += item.count;
+      unicodeSummary.set(key, prev);
+    }
+  }
+
+  const sourceCounts = new Map();
+  for (const file of files) {
+    if (file.source) sourceCounts.set(file.source, (sourceCounts.get(file.source) || 0) + 1);
+  }
+
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    root: '.',
+    summary: {
+      totalFiles: files.length,
+      totalBytes: files.reduce((sum, file) => sum + file.sizeBytes, 0),
+      filesWithYear: files.filter((file) => file.detectedYear !== null).length,
+      filesWithSource: files.filter((file) => file.source !== null).length,
+      filesWithTitle: files.filter((file) => file.title !== null).length,
+      duplicateStemGroups: duplicateStemGroups.length,
+      yearMismatchFiles: files.filter((file) => file.yearMismatch).length,
+      recoveredFilenameFiles: files.filter((file) => file.recoveredFromInvisibleChars).length,
+      filesWithSuspiciousUnicode: files.filter((file) => file.suspiciousUnicode.totalOccurrences > 0).length,
+      suspiciousUnicodeOccurrences: files.reduce((sum, file) => sum + file.suspiciousUnicode.totalOccurrences, 0),
+    },
+    distributions: {
+      years: distribution((file) => file.detectedYear),
+      encodings: distribution((file) => file.encoding),
+      lineEndings: distribution((file) => file.lineEndings),
+      distinctSources: sourceCounts.size,
+      repeatedSources: Object.fromEntries(
+        [...sourceCounts.entries()].filter(([, count]) => count > 1).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-Hans-CN')),
+      ),
+    },
+    duplicateStemGroups,
+    suspiciousUnicodeSummary: [...unicodeSummary.values()].sort(
+      (a, b) => b.occurrences - a.occurrences || a.codePoint.localeCompare(b.codePoint),
+    ),
+    files,
+  };
+}
