@@ -151,3 +151,68 @@ describe('extractBodyMetadata', () => {
     assert.deepEqual(extractBodyMetadata('no timestamp here'), { updatedAt: null, bodyYear: null });
   });
 });
+
+describe('inspectFile', () => {
+  it('computes size, sha256, metadata, and unicode summary', () => {
+    const buffer = Buffer.from('2026测试：正文--来源\r\n', 'utf8');
+    const entry = inspectFile('2026测试：标题--来源.md', buffer, null);
+    assert.equal(entry.sizeBytes, buffer.length);
+    assert.match(entry.sha256, /^[0-9a-f]{64}$/);
+    assert.equal(entry.encoding, 'utf-8');
+    assert.equal(entry.lineEndings, 'crlf');
+    assert.equal(entry.title, '测试：标题');
+    assert.equal(entry.source, '来源');
+    assert.equal(entry.isDuplicateStem, false);
+  });
+});
+
+describe('buildInventory', () => {
+  it('builds a deterministic inventory with duplicate stems and summary counts', () => {
+    const files = {
+      '2026 Alpha：标题一--来源A.md': '正文A\r\n更新时间：2026年09月06日15时28分20秒\r\n',
+      '2026 Alpha：标题二--来源B.md': '正文B\r\n',
+      '2026Ａｌｐｈａ：标题一--来源Ａ.md': '正文C\r\n',
+      '2027 Beta--来源C.txt': 'ignored',
+    };
+    const first = withTempCorpus(files, (dir) => buildInventory(dir));
+    const second = withTempCorpus(files, (dir) => buildInventory(dir));
+    assert.equal(serializeInventory(first), serializeInventory(second));
+    assert.equal(first.schemaVersion, SCHEMA_VERSION);
+    assert.equal(first.summary.totalFiles, 3);
+    assert.equal(first.summary.duplicateStemGroups, 1);
+    assert.equal(first.duplicateStemGroups[0].count, 3);
+    assert.equal(first.duplicateStemGroups[0].exactStemMatch, false);
+    assert.equal(first.files.filter((f) => f.isDuplicateStem).length, 3);
+    assert.deepEqual(first.distributions.years, { 2026: 3 });
+    assert.equal(first.distributions.distinctSources, 3);
+  });
+
+  it('reports suspicious Unicode and filename year/body year mismatches', () => {
+    const dir = withTempCorpus(
+      {
+        '2024旧标题：测试--来源.md': 'H\u0332 更新时间：2026年09月06日15时28分20秒',
+      },
+      (path) => buildInventory(path),
+    );
+    const entry = dir.files[0];
+    assert.equal(entry.yearMismatch, true);
+    assert.equal(entry.bodyYear, 2026);
+    assert.equal(entry.suspiciousUnicode.content[0].codePoint, 'U+0332');
+    assert.equal(dir.summary.yearMismatchFiles, 1);
+  });
+
+  it('throws InventoryError for missing, non-directory, or empty roots', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'cbmz-inventory-empty-'));
+    try {
+      assert.throws(() => buildInventory(join(dir, 'missing')), (err) => err.code === 'ROOT_NOT_FOUND');
+      assert.throws(() => buildInventory(join(dir, 'nope.md')), (err) => err.code === 'ROOT_NOT_FOUND');
+      const filePath = join(dir, 'file.md');
+      writeFileSync(filePath, 'x');
+      assert.throws(() => buildInventory(filePath), (err) => err.code === 'ROOT_NOT_DIRECTORY');
+      rmSync(filePath);
+      assert.throws(() => buildInventory(dir), (err) => err.code === 'EMPTY_CORPUS');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
