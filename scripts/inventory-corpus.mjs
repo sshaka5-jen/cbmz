@@ -305,3 +305,64 @@ export function buildInventory(rootPath = DEFAULT_ROOT) {
     files,
   };
 }
+
+/** Serialize an inventory to a stable JSON string. */
+export function serializeInventory(inventory) {
+  return `${JSON.stringify(inventory, null, 2)}\n`;
+}
+
+/** CLI entry point. Returns an exit code. */
+export function main(argv = process.argv.slice(2)) {
+  let root = DEFAULT_ROOT;
+  let out = DEFAULT_OUT;
+  let check = false;
+  let quiet = false;
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--check') check = true;
+    else if (arg === '--quiet') quiet = true;
+    else if (arg === '--root' || arg === '--out') {
+      const value = argv[i + 1];
+      if (!value || value.startsWith('--')) {
+        throw new InventoryError(`Missing value for ${arg}`, 'INVALID_ARGUMENT');
+      }
+      if (arg === '--root') root = resolve(value);
+      else out = resolve(value);
+      i += 1;
+    } else {
+      throw new InventoryError(`Unknown argument: ${arg}`, 'INVALID_ARGUMENT');
+    }
+  }
+
+  const inventory = buildInventory(root);
+  const serialized = serializeInventory(inventory);
+
+  if (check) {
+    if (!existsSync(out)) {
+      throw new InventoryError(`Inventory file missing: ${out}`, 'CHECK_FAILED');
+    }
+    const current = readFileSync(out, 'utf8');
+    if (current !== serialized) {
+      throw new InventoryError(`Inventory is out of date: ${out}`, 'CHECK_FAILED');
+    }
+    if (!quiet) console.log(`Inventory up to date (${inventory.summary.totalFiles} files).`);
+    return 0;
+  }
+
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, serialized, 'utf8');
+  if (!quiet) {
+    console.log(`Wrote inventory for ${inventory.summary.totalFiles} files to ${out}`);
+  }
+  return 0;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    process.exitCode = main();
+  } catch (error) {
+    console.error(`[inventory-corpus] ${error.message}`);
+    process.exitCode = 1;
+  }
+}
