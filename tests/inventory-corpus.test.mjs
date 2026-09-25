@@ -216,3 +216,34 @@ describe('buildInventory', () => {
     }
   });
 });
+
+describe('CLI main', () => {
+  it('generates an inventory file and passes --check verification', () => {
+    const out = join(process.cwd(), 'data', 'inventory-cli-test.json');
+    try {
+      assert.equal(main(['--out', out, '--quiet']), 0);
+      const generated = readFileSync(out, 'utf8');
+      assert.ok(generated.includes('"totalFiles": 500'));
+      assert.equal(main(['--out', out, '--check', '--quiet']), 0);
+      writeFileSync(out, '{"stale": true}\n', 'utf8');
+      assert.throws(() => main(['--out', out, '--check', '--quiet']), (err) => err.code === 'CHECK_FAILED');
+    } finally {
+      rmSync(out, { force: true });
+    }
+  });
+
+  it('rejects invalid flags and missing values', () => {
+    assert.throws(() => main(['--unknown']), (err) => err.code === 'INVALID_ARGUMENT');
+    assert.throws(() => main(['--root']), (err) => err.code === 'INVALID_ARGUMENT');
+  });
+});
+
+describe('committed corpus inventory', () => {
+  it('matches the current Markdown corpus exactly', () => {
+    const path = resolve(fileURLToPath(new URL('../data/corpus-inventory.json', import.meta.url)));
+    const committed = JSON.parse(readFileSync(path, 'utf8'));
+    const current = buildInventory(resolve(fileURLToPath(new URL('..', import.meta.url))));
+    assert.equal(committed.summary.totalFiles, 500);
+    assert.equal(serializeInventory(current), serializeInventory(committed));
+  });
+});
