@@ -73,3 +73,75 @@ export function detectSuspiciousUnicode(text) {
     (a, b) => b.count - a.count || a.codePoint.localeCompare(b.codePoint),
   );
 }
+
+/**
+ * Parse a corpus filename into year, title, source, and audit flags.
+ * Malformed separators containing invisible characters (e.g. "-\uFEFF-") are recovered.
+ * @param {string} filename
+ */
+export function parseCorpusFilename(filename) {
+  if (typeof filename !== 'string' || filename.length === 0) {
+    throw new InventoryError('parseCorpusFilename expects a non-empty string', 'INVALID_INPUT');
+  }
+  const stem = filename.replace(/\.md$/i, '');
+  const cleaned = stem.replace(/\uFEFF/g, '').replace(/[\u200B-\u200D\u2060\u00AD]/g, '');
+  const hadInvisibleChars = cleaned !== stem;
+
+  const yearMatch = /^(20\d{2})\s*/.exec(cleaned);
+  const detectedYear = yearMatch ? Number(yearMatch[1]) : null;
+  const afterYear = yearMatch ? cleaned.slice(yearMatch[0].length) : cleaned;
+
+  // Source is separated by "--"; tolerate a BOM or dash-truncation variant.
+  let separatorIndex = afterYear.lastIndexOf('--');
+  let separatorLength = 2;
+  if (separatorIndex === -1) {
+    const loose = /-\s*-\s*(?=[^-]+$)/.exec(afterYear);
+    if (loose) {
+      separatorIndex = loose.index;
+      separatorLength = loose[0].length;
+    }
+  }
+
+  const titlePart = separatorIndex === -1 ? afterYear : afterYear.slice(0, separatorIndex);
+  const sourcePart = separatorIndex === -1 ? '' : afterYear.slice(separatorIndex + separatorLength);
+
+  return {
+    stem,
+    normalizedStem: normalizeStem(stem),
+    detectedYear,
+    title: titlePart.trim().replace(/^[：:\s｜|]+/, '').trim() || null,
+    source: sourcePart.trim() || null,
+    hasYearPrefix: detectedYear !== null,
+    hasSourceSuffix: sourcePart.trim().length > 0,
+    recoveredFromInvisibleChars: hadInvisibleChars,
+  };
+}
+
+/** Normalize a stem for duplicate detection (NFKC, case-fold, strip invisibles/punctuation). */
+export function normalizeStem(stem) {
+  return stem
+    .normalize('NFKC')
+    .replace(/[\uFEFF\u200B-\u200D\u2060\u00AD]/g, '')
+    .replace(/[\s\-_—–｜|:：.。,，、]+/g, '')
+    .toLowerCase();
+}
+
+/** Inspect raw bytes for encoding and line-ending style. */
+export function analyzeBytes(buffer) {
+  if (!Buffer.isBuffer(buffer)) {
+    throw new InventoryError('analyzeBytes expects a Buffer', 'INVALID_INPUT');
+  }
+  const hasBom = buffer.length >= 3 && buffer[0] === 0xef && buffer[1] === 0xbb && buffer[2] === 0xbf;
+  let validUtf8 = true;
+  try {
+    UTF8_DECODER.decode(buffer);
+  } catch {
+    validUtf8 = false;
+  }
+  const encoding = !validUtf8 ? 'non-utf8' : hasBom ? 'utf-8-bom' : 'utf-8';
+  const text = (validUtf8 ? LOOSE_UTF8_DECODER : new TextDecoder('latin1')).decode(buffer);
+  const crlf = (text.match(/\r\n/g) || []).length;
+  const lf = (text.match(/(?<!\r)\n/g) || []).length;
+  const lineEndings = crlf > 0 && lf > 0 ? 'mixed' : crlf > 0 ? 'crlf' : lf > 0 ? 'lf' : 'none';
+  return { encoding, validUtf8, hasBom, lineEndings, text };
+}
