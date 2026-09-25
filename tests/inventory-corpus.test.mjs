@@ -111,3 +111,43 @@ describe('detectSuspiciousUnicode', () => {
     assert.throws(() => detectSuspiciousUnicode(123), InventoryError);
   });
 });
+
+describe('analyzeBytes', () => {
+  it('identifies UTF-8 with BOM and CRLF endings', () => {
+    const result = analyzeBytes(Buffer.from('\uFEFFhello\r\nworld\r\n', 'utf8'));
+    assert.equal(result.encoding, 'utf-8-bom');
+    assert.equal(result.hasBom, true);
+    assert.equal(result.validUtf8, true);
+    assert.equal(result.lineEndings, 'crlf');
+    assert.equal(result.text, '\uFEFFhello\r\nworld\r\n');
+  });
+
+  it('identifies LF-only, mixed, and empty line endings', () => {
+    assert.equal(analyzeBytes(Buffer.from('a\nb\n')).lineEndings, 'lf');
+    assert.equal(analyzeBytes(Buffer.from('a\r\nb\n')).lineEndings, 'mixed');
+    assert.equal(analyzeBytes(Buffer.from('single')).lineEndings, 'none');
+  });
+
+  it('flags invalid UTF-8 bytes without throwing', () => {
+    const result = analyzeBytes(Buffer.from([0xff, 0xfe, 0x41]));
+    assert.equal(result.encoding, 'non-utf8');
+    assert.equal(result.validUtf8, false);
+  });
+
+  it('rejects non-Buffer input', () => {
+    assert.throws(() => analyzeBytes('text'), InventoryError);
+  });
+});
+
+describe('extractBodyMetadata', () => {
+  it('extracts the update timestamp from the corpus footer', () => {
+    assert.deepEqual(extractBodyMetadata('更新时间：2026年09月06日15时28分20秒【譜寫新篇】'), {
+      updatedAt: '2026-09-06T15:28:20',
+      bodyYear: 2026,
+    });
+  });
+
+  it('returns nulls when no timestamp is present', () => {
+    assert.deepEqual(extractBodyMetadata('no timestamp here'), { updatedAt: null, bodyYear: null });
+  });
+});
