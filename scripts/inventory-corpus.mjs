@@ -11,12 +11,13 @@
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, existsSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const SCHEMA_VERSION = '1.0.0';
+export const SCHEMA_VERSION = '1.1.0';
 
 const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const DEFAULT_CORPUS_ROOT = join(DEFAULT_ROOT, 'data', 'corpus');
 const DEFAULT_OUT = join(DEFAULT_ROOT, 'data', 'corpus-inventory.json');
 const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
 const LOOSE_UTF8_DECODER = new TextDecoder('utf-8', { fatal: false, ignoreBOM: true });
@@ -190,11 +191,30 @@ function createDigest(buffer) {
   return createHash('sha256').update(buffer).digest('hex');
 }
 
+/** Recursively collect Markdown files from year-based corpus directories. */
+function collectCorpusFiles(root) {
+  const buckets = readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
+    .sort((a, b) => a.name.localeCompare(b.name));
+
+  const files = [];
+  for (const bucket of buckets) {
+    const bucketPath = join(root, bucket.name);
+    for (const entry of readdirSync(bucketPath, { withFileTypes: true })) {
+      if (entry.isFile() && entry.name.toLowerCase().endsWith('.md')) {
+        files.push({ absolutePath: join(bucketPath, entry.name), bucket: bucket.name });
+      }
+    }
+  }
+  files.sort((a, b) => a.absolutePath.localeCompare(b.absolutePath, 'zh-Hans-CN'));
+  return files;
+}
+
 /**
- * Generate the full deterministic inventory for a corpus directory.
+ * Generate the full deterministic inventory for a flat or year-based corpus directory.
  * @param {string} rootPath
  */
-export function buildInventory(rootPath = DEFAULT_ROOT) {
+export function buildInventory(rootPath = DEFAULT_CORPUS_ROOT) {
   const root = resolve(rootPath);
   if (!existsSync(root)) {
     throw new InventoryError(`Corpus root does not exist: ${root}`, 'ROOT_NOT_FOUND');
@@ -203,20 +223,24 @@ export function buildInventory(rootPath = DEFAULT_ROOT) {
     throw new InventoryError(`Corpus root is not a directory: ${root}`, 'ROOT_NOT_DIRECTORY');
   }
 
-  const entries = readdirSync(root, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.md'))
-    .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'));
+  const hasBuckets = readdirSync(root, { withFileTypes: true }).some((entry) => entry.isDirectory());
+  const entries = hasBuckets
+    ? collectCorpusFiles(root)
+    : readdirSync(root, { withFileTypes: true })
+      .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith('.md'))
+      .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'))
+      .map((entry) => ({ absolutePath: join(root, entry.name), bucket: null }));
 
   if (entries.length === 0) {
     throw new InventoryError(`No Markdown files found in: ${root}`, 'EMPTY_CORPUS');
   }
 
-  const files = entries.map((entry) => {
-    const absolutePath = join(root, entry.name);
+  const files = entries.map(({ absolutePath, bucket }) => {
     try {
-      return inspectFile(entry.name, readFileSync(absolutePath), absolutePath, root);
+      const inspected = inspectFile(basename(absolutePath), readFileSync(absolutePath), absolutePath, root);
+      return bucket ? { ...inspected, bucket } : inspected;
     } catch (cause) {
-      throw new InventoryError(`Failed to inspect ${entry.name}: ${cause.message}`, 'FILE_READ_ERROR', cause);
+      throw new InventoryError(`Failed to inspect ${basename(absolutePath)}: ${cause.message}`, 'FILE_READ_ERROR', cause);
     }
   });
 
@@ -313,7 +337,7 @@ export function serializeInventory(inventory) {
 
 /** CLI entry point. Returns an exit code. */
 export function main(argv = process.argv.slice(2)) {
-  let root = DEFAULT_ROOT;
+  let root = DEFAULT_CORPUS_ROOT;
   let out = DEFAULT_OUT;
   let check = false;
   let quiet = false;

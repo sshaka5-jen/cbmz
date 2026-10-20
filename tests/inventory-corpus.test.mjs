@@ -187,6 +187,23 @@ describe('buildInventory', () => {
     assert.equal(first.distributions.distinctSources, 3);
   });
 
+  it('scans year-based corpus bucket directories and records bucket names', () => {
+    const files = {
+      '2024/2024-标题一--来源A.md': '正文一\r\n',
+      '2026/2026-标题二--来源B.md': '正文二\r\n',
+      'undated/undated-标题三--来源C.md': '正文三\r\n',
+      'README.md': 'ignored root doc',
+    };
+    const inventory = withTempCorpus(files, (dir) => buildInventory(dir));
+    assert.equal(inventory.summary.totalFiles, 3);
+    assert.deepEqual(inventory.files.map((file) => file.bucket), ['2024', '2026', 'undated']);
+    assert.deepEqual(inventory.files.map((file) => file.filename), [
+      '2024-标题一--来源A.md',
+      '2026-标题二--来源B.md',
+      'undated-标题三--来源C.md',
+    ]);
+  });
+
   it('reports suspicious Unicode and filename year/body year mismatches', () => {
     const dir = withTempCorpus(
       {
@@ -224,6 +241,7 @@ describe('CLI main', () => {
       assert.equal(main(['--out', out, '--quiet']), 0);
       const generated = readFileSync(out, 'utf8');
       assert.ok(generated.includes('"totalFiles": 500'));
+      assert.ok(generated.includes('"schemaVersion": "1.1.0"'));
       assert.equal(main(['--out', out, '--check', '--quiet']), 0);
       writeFileSync(out, '{"stale": true}\n', 'utf8');
       assert.throws(() => main(['--out', out, '--check', '--quiet']), (err) => err.code === 'CHECK_FAILED');
@@ -242,7 +260,7 @@ describe('committed corpus inventory', () => {
   it('matches the current Markdown corpus exactly', () => {
     const path = resolve(fileURLToPath(new URL('../data/corpus-inventory.json', import.meta.url)));
     const committed = JSON.parse(readFileSync(path, 'utf8'));
-    const current = buildInventory(resolve(fileURLToPath(new URL('..', import.meta.url))));
+    const current = buildInventory(resolve(fileURLToPath(new URL('../data/corpus', import.meta.url))));
     assert.equal(committed.summary.totalFiles, 500);
     assert.equal(serializeInventory(current), serializeInventory(committed));
   });
