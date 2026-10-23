@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cbmz.local/schemas/article.schema.json",
+  "title": "Normalized Article Record",
+  "description": "Common schema for Markdown articles ingested from the corpus, plus the parse report envelope.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "title",
+    "date",
+    "dateSource",
+    "datePrecision",
+    "filenameYear",
+    "yearMismatch",
+    "source",
+    "normalizedFilename",
+    "relativePath",
+    "body",
+    "bodyChars",
+    "bodyLines",
+    "contentSha256",
+    "status",
+    "issues"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "id": { "$ref": "#/$defs/articleId" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "date": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" }
+      ]
+    },
+    "updatedAt": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$" }
+      ]
+    },
+    "dateSource": { "enum": ["body", "filename", "none"] },
+    "datePrecision": { "enum": ["second", "year", "none"] },
+    "filenameYear": { "type": ["integer", "null"], "minimum": 1900, "maximum": 2199 },
+    "yearMismatch": { "type": "boolean" },
+    "source": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "minLength": 1, "maxLength": 200 }
+      ]
+    },
+    "normalizedFilename": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "relativePath": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "body": { "type": "string" },
+    "bodyChars": { "type": "integer", "minimum": 0 },
+    "bodyLines": { "type": "integer", "minimum": 0 },
+    "contentSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "status": { "enum": ["valid", "incomplete", "malformed"] },
+    "issues": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/issue" }
+    }
+  },
+  "$defs": {
+    "articleId": {
+      "type": "string",
+      "pattern": "^art_[0-9a-f]{16}$",
+      "description": "Stable content-neutral identifier derived from the POSIX relative path."
+    },
+    "issue": {
+      "type": "object",
+      "required": ["code", "severity", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "pattern": "^[A-Z][A-Z0-9_]*$" },
+        "severity": { "enum": ["error", "warning"] },
+        "message": { "type": "string", "minLength": 1 },
+        "incomplete": { "type": "boolean" }
+      }
+    },
+    "reportEntry": {
+      "type": "object",
+      "required": ["id", "relativePath", "normalizedFilename", "status", "issues"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/articleId" },
+        "relativePath": { "type": "string", "minLength": 1 },
+        "normalizedFilename": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["incomplete", "malformed"] },
+        "issues": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/issue" },
+          "minItems": 1
+        }
+      }
+    },
+    "parseReport": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "generatedBy",
+        "corpusRoot",
+        "summary",
+        "issueCounts",
+        "entries"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": { "const": "1.0.0" },
+        "generatedBy": { "const": "scripts/parse-corpus.mjs" },
+        "corpusRoot": { "type": "string", "minLength": 1 },
+        "summary": {
+          "type": "object",
+          "required": [
+            "totalFiles",
+            "validArticles",
+            "incompleteArticles",
+            "malformedArticles",
+            "reportedIssues",
+            "totalIssues",
+            "warningCount",
+            "errorCount",
+            "distinctTitles",
+            "distinctSources"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "totalFiles": { "type": "integer", "minimum": 0 },
+            "validArticles": { "type": "integer", "minimum": 0 },
+            "incompleteArticles": { "type": "integer", "minimum": 0 },
+            "malformedArticles": { "type": "integer", "minimum": 0 },
+            "reportedIssues": { "type": "integer", "minimum": 0 },
+            "totalIssues": { "type": "integer", "minimum": 0 },
+            "warningCount": { "type": "integer", "minimum": 0 },
+            "errorCount": { "type": "integer", "minimum": 0 },
+            "distinctTitles": { "type": "integer", "minimum": 0 },
+            "distinctSources": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "issueCounts": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 1 }
+        },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/reportEntry" }
+        }
+      }
+    }
+  }
+}
