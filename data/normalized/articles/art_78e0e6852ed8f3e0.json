@@ -18,12 +18,6 @@
   "status": "incomplete",
   "issues": [
     {
-      "code": "MISSING_SOURCE",
-      "severity": "warning",
-      "message": "No usable source in filename: 2026-专题航标-快3平台下载-澳门财经.md",
-      "incomplete": true
-    },
-    {
       "code": "INVISIBLE_CHARACTERS",
       "severity": "warning",
       "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-专题航标-快3平台下载-澳门财经.md",
