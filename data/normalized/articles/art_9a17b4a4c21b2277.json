@@ -18,12 +18,6 @@
   "status": "incomplete",
   "issues": [
     {
-      "code": "MISSING_SOURCE",
-      "severity": "warning",
-      "message": "No usable source in filename: 2026-科普头条-快3平台大小单双计划-马尔康财经.md",
-      "incomplete": true
-    },
-    {
       "code": "INVISIBLE_CHARACTERS",
       "severity": "warning",
       "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-科普头条-快3平台大小单双计划-马尔康财经.md",
