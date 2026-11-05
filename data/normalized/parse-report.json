@@ -8,15 +8,14 @@
     "incompleteArticles": 500,
     "malformedArticles": 0,
     "reportedIssues": 500,
-    "totalIssues": 1093,
-    "warningCount": 1093,
+    "totalIssues": 593,
+    "warningCount": 593,
     "errorCount": 0,
     "distinctTitles": 500,
-    "distinctSources": 0
+    "distinctSources": 464
   },
   "issueCounts": {
     "INVISIBLE_CHARACTERS": 500,
-    "MISSING_SOURCE": 500,
     "YEAR_MISMATCH": 93
   },
   "entries": [
@@ -26,12 +25,6 @@
       "normalizedFilename": "2024-知识一览-快3计划网址大全-小红书资讯.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2024-知识一览-快3计划网址大全-小红书资讯.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -53,12 +46,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-安全手册-最准快3计划-珠宝财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 47 suspicious Unicode characters across 18 categories in: 2026/2026-安全手册-最准快3计划-珠宝财经.md",
@@ -72,12 +59,6 @@
       "normalizedFilename": "2026-百科课堂-快3正规平台有哪些-宁国财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-百科课堂-快3正规平台有哪些-宁国财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -93,12 +74,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-百科銀錄-快3助赢软件计划-农林财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-百科銀錄-快3助赢软件计划-农林财经.md",
@@ -112,12 +87,6 @@
       "normalizedFilename": "2026-百科知錄-快3论坛计划-秘鲁财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-百科知錄-快3论坛计划-秘鲁财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -133,12 +102,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-本月看点-快3平台官网计划-外汇观察.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-本月看点-快3平台官网计划-外汇观察.md",
@@ -152,12 +115,6 @@
       "normalizedFilename": "2026-必看榜单-快3平台计划一对一带赚-减灾财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-必看榜单-快3平台计划一对一带赚-减灾财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
