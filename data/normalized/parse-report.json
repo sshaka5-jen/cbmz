@@ -130,12 +130,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-必看专栏-快3计划技巧-华泰财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-必看专栏-快3计划技巧-华泰财经.md",
@@ -149,12 +143,6 @@
       "normalizedFilename": "2026-变局甄断-快3计划平台-估值财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-变局甄断-快3计划平台-估值财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -170,12 +158,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-标杆案例-幸运快3彩票官方平台-决算财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-标杆案例-幸运快3彩票官方平台-决算财经.md",
@@ -189,12 +171,6 @@
       "normalizedFilename": "2026-标杆发布-快3平台计划预测-界面转载.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-标杆发布-快3平台计划预测-界面转载.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -210,12 +186,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-彩民王牌-快3导师计划-明溪财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-彩民王牌-快3导师计划-明溪财经.md",
@@ -229,12 +199,6 @@
       "normalizedFilename": "2026-操作聚焦-推荐几个大小单双平台-朝阳财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-操作聚焦-推荐几个大小单双平台-朝阳财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -250,12 +214,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-测评汇总-彩票计划快3-国辉财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-测评汇总-彩票计划快3-国辉财经.md",
@@ -269,12 +227,6 @@
       "normalizedFilename": "2026-畅讯-幸运快3彩票官网-全球财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-畅讯-幸运快3彩票官网-全球财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -290,12 +242,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-超全指南-两个平台对打套利技巧-安源财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-超全指南-两个平台对打套利技巧-安源财经.md",
@@ -309,12 +255,6 @@
       "normalizedFilename": "2026-成长攻略-快3计划分析-服饰前沿.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-成长攻略-快3计划分析-服饰前沿.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -330,12 +270,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-创新视角-网赌快3怎么赢钱-短线财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-创新视角-网赌快3怎么赢钱-短线财经.md",
@@ -349,12 +283,6 @@
       "normalizedFilename": "2026-大势衡鉴-快3预测计划-中原经纬.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-大势衡鉴-快3预测计划-中原经纬.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -370,12 +298,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-得失衡估-幸运快3是什么平台-丹阳财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-得失衡估-幸运快3是什么平台-丹阳财经.md",
@@ -389,12 +311,6 @@
       "normalizedFilename": "2026-第一必选-5分快3稳贏技巧-行情里财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一必选-5分快3稳贏技巧-行情里财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -410,12 +326,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一策略-全国快3计划官方-市场面财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-第一策略-全国快3计划官方-市场面财经.md",
@@ -429,12 +339,6 @@
       "normalizedFilename": "2026-第一对话-快3全部计划-实用财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一对话-快3全部计划-实用财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -450,12 +354,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一发展-彩票快3计划平台-万信财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-第一发展-彩票快3计划平台-万信财经.md",
@@ -469,12 +367,6 @@
       "normalizedFilename": "2026-第一风暴-最全的快3彩票平台-丹麦财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一风暴-最全的快3彩票平台-丹麦财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -490,12 +382,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一风云-长龙顺龙砍龙技巧-泗县财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一风云-长龙顺龙砍龙技巧-泗县财经.md",
@@ -509,12 +395,6 @@
       "normalizedFilename": "2026-第一干货-快3计划老师-希腊财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一干货-快3计划老师-希腊财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -530,12 +410,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一高端-快3大小双单平台-虎嗅纪实.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一高端-快3大小双单平台-虎嗅纪实.md",
@@ -549,12 +423,6 @@
       "normalizedFilename": "2026-第一汇编-快3聊天室平台计划-大理财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一汇编-快3聊天室平台计划-大理财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -570,12 +438,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一汇总-幸运快3在线平台下载-科研动态.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一汇总-幸运快3在线平台下载-科研动态.md",
@@ -589,12 +451,6 @@
       "normalizedFilename": "2026-第一加持-福彩快3平台下载-瑞士财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一加持-福彩快3平台下载-瑞士财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -610,12 +466,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一介绍-快3精准计划平台-政策财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一介绍-快3精准计划平台-政策财经.md",
@@ -629,12 +479,6 @@
       "normalizedFilename": "2026-第一聚合-快3跟号计划-经典财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一聚合-快3跟号计划-经典财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -650,12 +494,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一聚势-快3实时计划-鸿运财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一聚势-快3实时计划-鸿运财经.md",
@@ -669,12 +507,6 @@
       "normalizedFilename": "2026-第一快报-快3计划导师赚钱计划平台-比利财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一快报-快3计划导师赚钱计划平台-比利财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -690,12 +522,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一流量-快3群计划购彩-国际时讯.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一流量-快3群计划购彩-国际时讯.md",
@@ -709,12 +535,6 @@
       "normalizedFilename": "2026-第一前锋-快3平台下载安装-金谷财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一前锋-快3平台下载安装-金谷财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -730,12 +550,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一热点-飞艇计划群-金泰财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一热点-飞艇计划群-金泰财经.md",
@@ -749,12 +563,6 @@
       "normalizedFilename": "2026-第一热度-快3大小单双计划平台-文旅观察.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一热度-快3大小单双计划平台-文旅观察.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -770,12 +578,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一日报-幸运快3平台下载费用-仁信财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一日报-幸运快3平台下载费用-仁信财经.md",
@@ -789,12 +591,6 @@
       "normalizedFilename": "2026-第一实例-大小单双平台计划软件安装-环球脉络.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一实例-大小单双平台计划软件安装-环球脉络.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -810,12 +606,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一视窗-快3带赚计划平台-航空财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-第一视窗-快3带赚计划平台-航空财经.md",
@@ -829,12 +619,6 @@
       "normalizedFilename": "2026-第一探秘-幸运快3稳赢计划-行业研判.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一探秘-幸运快3稳赢计划-行业研判.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -850,12 +634,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一透视-大小单双赚钱app平台-清镇财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-第一透视-大小单双赚钱app平台-清镇财经.md",
@@ -869,12 +647,6 @@
       "normalizedFilename": "2026-第一图景-快3倍投计划-可交债财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一图景-快3倍投计划-可交债财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -890,12 +662,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一玩家-幸运快3平台计划-万盛财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一玩家-幸运快3平台计划-万盛财经.md",
@@ -909,12 +675,6 @@
       "normalizedFilename": "2026-第一细说-快3免费计划平台-计划财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一细说-快3免费计划平台-计划财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -930,12 +690,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一细说-快3平台24小时计划-跨洋财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-第一细说-快3平台24小时计划-跨洋财经.md",
@@ -949,12 +703,6 @@
       "normalizedFilename": "2026-第一行动-快3计划规则-安陆财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一行动-快3计划规则-安陆财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -970,12 +718,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一跃迁-快3稳定计划平台-脉脉医药.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-第一跃迁-快3稳定计划平台-脉脉医药.md",
@@ -989,12 +731,6 @@
       "normalizedFilename": "2026-第一战略-快3平台计划聊天室-宏观财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一战略-快3平台计划聊天室-宏观财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -1010,12 +746,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一阵地-大小单双平台赚钱软件-环保财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: 2026/2026-第一阵地-大小单双平台赚钱软件-环保财经.md",
@@ -1029,12 +759,6 @@
       "normalizedFilename": "2026-第一重点-快3直播平台app有哪些-投资家财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一重点-快3直播平台app有哪些-投资家财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -1050,12 +774,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一助力-快3靠谱计划-云霄财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一助力-快3靠谱计划-云霄财经.md",
@@ -1069,12 +787,6 @@
       "normalizedFilename": "2026-第一专访-快3平台是怎么赚钱的-动态财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一专访-快3平台是怎么赚钱的-动态财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -1090,12 +802,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-第一专注-三分快3玩法介绍-行业财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-第一专注-三分快3玩法介绍-行业财经.md",
@@ -1109,12 +815,6 @@
       "normalizedFilename": "2026-抖音官方公示网赌快3有规律吗-顺德财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-抖音官方公示网赌快3有规律吗-顺德财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -1130,12 +830,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-抖音要讯快报彩票买大小单双的平台-中誉财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-抖音要讯快报彩票买大小单双的平台-中誉财经.md",
@@ -1149,12 +843,6 @@
       "normalizedFilename": "2026-抖音摘要通报快3计划官方平台-财顺财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-抖音摘要通报快3计划官方平台-财顺财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -1170,12 +858,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-抖音专题揭晓5分快3有哪些平台网站-外资财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-抖音专题揭晓5分快3有哪些平台网站-外资财经.md",
@@ -1189,12 +871,6 @@
       "normalizedFilename": "2026-抖音专项发布快3老师包赔计划-来凤财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-抖音专项发布快3老师包赔计划-来凤财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
@@ -1210,12 +886,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-抖音专项公告必发网络彩票平台怎么样-世界财经.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 45 suspicious Unicode characters across 17 categories in: 2026/2026-抖音专项公告必发网络彩票平台怎么样-世界财经.md",
@@ -1229,12 +899,6 @@
       "normalizedFilename": "2026-方案财经-5分快3计划表-宏盛财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2026-方案财经-5分快3计划表-宏盛财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
