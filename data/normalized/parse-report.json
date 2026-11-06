@@ -6696,12 +6696,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-官方系数-快3平台是如何赚钱-财通里财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-官方系数-快3平台是如何赚钱-财通里财经.md",
@@ -6721,12 +6715,6 @@
       "normalizedFilename": "2027-官方直播-快3赚钱吗平台是骗局吗-消息面财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-官方直播-快3赚钱吗平台是骗局吗-消息面财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -6748,12 +6736,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普报纸-快3福彩平台app下载安装-新西财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-科普报纸-快3福彩平台app下载安装-新西财经.md",
@@ -6773,12 +6755,6 @@
       "normalizedFilename": "2027-科普部署-极速快3计划群-趋势洞察.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普部署-极速快3计划群-趋势洞察.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -6800,12 +6776,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普创造-大小单双平台代理-国企财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-科普创造-大小单双平台代理-国企财经.md",
@@ -6825,12 +6795,6 @@
       "normalizedFilename": "2027-科普典型-多彩直播平台app最新-豆瓣楼市.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普典型-多彩直播平台app最新-豆瓣楼市.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -6852,12 +6816,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普分享-分分快3倍投平台-执法财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-科普分享-分分快3倍投平台-执法财经.md",
@@ -6877,12 +6835,6 @@
       "normalizedFilename": "2027-科普工业-快3技I巧计划-消费财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普工业-快3技I巧计划-消费财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -6904,12 +6856,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普加密-快3彩票平台app大全下载-宏泰财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-科普加密-快3彩票平台app大全下载-宏泰财经.md",
@@ -6929,12 +6875,6 @@
       "normalizedFilename": "2027-科普健康-网赌开挂神器下载-九州财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普健康-网赌开挂神器下载-九州财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -6956,12 +6896,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普讲义-分快3彩票平台下载-户外纵横.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-科普讲义-分快3彩票平台下载-户外纵横.md",
@@ -6981,12 +6915,6 @@
       "normalizedFilename": "2027-科普聚焦-快3大小单双平台有哪些-财讯财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普聚焦-快3大小单双平台有哪些-财讯财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7008,12 +6936,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普军事-五分快3平台官网最新消息-国华财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-科普军事-五分快3平台官网最新消息-国华财经.md",
@@ -7033,12 +6955,6 @@
       "normalizedFilename": "2027-科普论辩-快3平台赚钱推荐-通达里财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普论辩-快3平台赚钱推荐-通达里财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7060,12 +6976,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普审核-计划网快3-日远财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-科普审核-计划网快3-日远财经.md",
@@ -7085,12 +6995,6 @@
       "normalizedFilename": "2027-科普生态-1分快3平台大小双单-爱奇艺创投.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普生态-1分快3平台大小双单-爱奇艺创投.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7112,12 +7016,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普视角-快3平台最稳计划导师-城市人财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-科普视角-快3平台最稳计划导师-城市人财经.md",
@@ -7137,12 +7035,6 @@
       "normalizedFilename": "2027-科普探店-分分快3计划-海洋财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普探店-分分快3计划-海洋财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7164,12 +7056,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普提炼-全天快3和值计划-商贸财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-科普提炼-全天快3和值计划-商贸财经.md",
@@ -7189,12 +7075,6 @@
       "normalizedFilename": "2027-科普应用-快3计划平台群qq群-养老财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-科普应用-快3计划平台群qq群-养老财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7216,12 +7096,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂创业-快3和值计划-国际观察.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-秒懂创业-快3和值计划-国际观察.md",
@@ -7241,12 +7115,6 @@
       "normalizedFilename": "2027-秒懂方案-必发平台官网登录网址-应用前沿.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂方案-必发平台官网登录网址-应用前沿.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7268,12 +7136,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂汇刊-5分快3导师和平台的关系-银丰财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-秒懂汇刊-5分快3导师和平台的关系-银丰财经.md",
@@ -7293,12 +7155,6 @@
       "normalizedFilename": "2027-秒懂汇总-1分快3赚钱平台是什么-哔哩音乐.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂汇总-1分快3赚钱平台是什么-哔哩音乐.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7320,12 +7176,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂看点-快3app信誉平台-健康财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-秒懂看点-快3app信誉平台-健康财经.md",
@@ -7345,12 +7195,6 @@
       "normalizedFilename": "2027-秒懂趣闻-江苏快3官网平台-昌利财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂趣闻-江苏快3官网平台-昌利财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7372,12 +7216,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂日报-快3计划免费-清远财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-秒懂日报-快3计划免费-清远财经.md",
@@ -7397,12 +7235,6 @@
       "normalizedFilename": "2027-秒懂锐评-大小单双的平台是合法的吗-财经精选.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂锐评-大小单双的平台是合法的吗-财经精选.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7424,12 +7256,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂万事-快3赚钱计划平台-华创财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-秒懂万事-快3赚钱计划平台-华创财经.md",
@@ -7449,12 +7275,6 @@
       "normalizedFilename": "2027-秒懂阅读-快3稳赢计划-华汇财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂阅读-快3稳赢计划-华汇财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7476,12 +7296,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-秒懂资讯-快3免费计划网-滨海财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-秒懂资讯-快3免费计划网-滨海财经.md",
@@ -7501,12 +7315,6 @@
       "normalizedFilename": "2027-重大变化-快3平台赚钱-亚马逊札记.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大变化-快3平台赚钱-亚马逊札记.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7528,12 +7336,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大成就-快3计划平台有哪些-汇总财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-重大成就-快3计划平台有哪些-汇总财经.md",
@@ -7553,12 +7355,6 @@
       "normalizedFilename": "2027-重大公示-快3稳赚技巧平台-得物畅游.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大公示-快3稳赚技巧平台-得物畅游.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7580,12 +7376,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大检查-分分快3彩票平台-星远财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-重大检查-分分快3彩票平台-星远财经.md",
@@ -7605,12 +7395,6 @@
       "normalizedFilename": "2027-重大奖项-大小双单平台-嘉鱼财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大奖项-大小双单平台-嘉鱼财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7632,12 +7416,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大交流-官方快3计划-复盘里财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-重大交流-官方快3计划-复盘里财经.md",
@@ -7657,12 +7435,6 @@
       "normalizedFilename": "2027-重大矛盾-1分快3赚钱平台推荐导师-荣源财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大矛盾-1分快3赚钱平台推荐导师-荣源财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7684,12 +7456,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大声誉-快3计划免费精准-虎扑县域.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-重大声誉-快3计划免费精准-虎扑县域.md",
@@ -7709,12 +7475,6 @@
       "normalizedFilename": "2027-重大统筹-快3平台带赚-校企财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大统筹-快3平台带赚-校企财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7736,12 +7496,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大项目-快3计划交流-宜兴财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-重大项目-快3计划交流-宜兴财经.md",
@@ -7761,12 +7515,6 @@
       "normalizedFilename": "2027-重大选题-快3赚钱平台推荐导师-葫芦岛财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大选题-快3赚钱平台推荐导师-葫芦岛财经.md",
-          "incomplete": true
-        },
         {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
@@ -7788,12 +7536,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: 2027-重大振兴-1分快3平台买大小单双-外汇人财经.md",
-          "incomplete": true
-        },
-        {
           "code": "YEAR_MISMATCH",
           "severity": "warning",
           "message": "Filename year 2027 differs from body year 2026 in: 2027/2027-重大振兴-1分快3平台买大小单双-外汇人财经.md",
@@ -7814,12 +7556,6 @@
       "status": "incomplete",
       "issues": [
         {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: undated-快速读懂-1分快3倍投平台-央视宏观.md",
-          "incomplete": true
-        },
-        {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
           "message": "Found 46 suspicious Unicode characters across 18 categories in: undated/undated-快速读懂-1分快3倍投平台-央视宏观.md",
@@ -7833,12 +7569,6 @@
       "normalizedFilename": "undated-三分钟速览-快3计划-昌财财经.md",
       "status": "incomplete",
       "issues": [
-        {
-          "code": "MISSING_SOURCE",
-          "severity": "warning",
-          "message": "No usable source in filename: undated-三分钟速览-快3计划-昌财财经.md",
-          "incomplete": true
-        },
         {
           "code": "INVISIBLE_CHARACTERS",
           "severity": "warning",
