@@ -104,3 +104,31 @@ export function checkPathWithinRoot(relativePath, rootPath, options = {}) {
   }
   return { relativePath: relToRoot.split(sep).join('/'), absolutePath: absolute };
 }
+
+/** Validate file byte size against configured minimum and maximum. */
+export function validateFileSize(sizeBytes, limits = BOUNDARY_LIMITS) {
+  if (!Number.isInteger(sizeBytes) || sizeBytes < limits.MIN_FILE_BYTES) {
+    return createFinding(ERROR_CODES.EMPTY_FILE, `File is empty (${sizeBytes} bytes)`);
+  }
+  if (sizeBytes > limits.MAX_FILE_BYTES) {
+    return createFinding(
+      ERROR_CODES.FILE_TOO_LARGE,
+      `File size ${sizeBytes} bytes exceeds limit ${limits.MAX_FILE_BYTES} bytes`,
+      { sizeBytes, maxBytes: limits.MAX_FILE_BYTES },
+    );
+  }
+  return null;
+}
+
+/** Validate a year value is an integer in the supported corpus range. */
+export function validateYear(year, limits = BOUNDARY_LIMITS) {
+  if (year === null || year === undefined) return null;
+  if (!Number.isInteger(year) || year < limits.MIN_YEAR || year > limits.MAX_YEAR) {
+    return createFinding(
+      ERROR_CODES.INVALID_YEAR,
+      `Year ${year} is outside supported range ${limits.MIN_YEAR}-${limits.MAX_YEAR}`,
+      { year, minYear: limits.MIN_YEAR, maxYear: limits.MAX_YEAR },
+    );
+  }
+  return null;
+}
