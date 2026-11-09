@@ -43,3 +43,64 @@ export function createFinding(code, message, context = {}, options = {}) {
   if (Object.keys(context).length > 0) finding.context = context;
   return finding;
 }
+
+/** Strip structured findings down to the schema-compatible issue shape. */
+export function toIssue(finding) {
+  const issue = { code: finding.code, severity: finding.severity, message: finding.message };
+  if (issue.severity === SEVERITIES.WARNING) issue.incomplete = finding.incomplete ?? true;
+  return issue;
+}
+
+/** Classify a legacy or structured issue code as an article error or warning. */
+export function classifyIssueCode(code) {
+  if (ARTICLE_ERROR_CODES.has(code)) return SEVERITIES.ERROR;
+  if (isErrorCode(code)) return severityForCode(code);
+  return SEVERITIES.WARNING;
+}
+
+/** Format a sorted, de-duplicated list of codes for diagnostics. */
+export function formatCodeList(codes) {
+  return [...new Set(codes)].sort().join(', ');
+}
+
+/** Validate a relative path stays inside root and uses a supported Markdown extension. */
+export function checkPathWithinRoot(relativePath, rootPath, options = {}) {
+  const root = resolve(rootPath);
+  if (typeof relativePath !== 'string' || relativePath.length === 0) {
+    throw new CbmzError('UNSUPPORTED_INPUT_PATH', 'Input path must be a non-empty string', { rootPath: root });
+  }
+  const normalized = relativePath.replace(/\\/g, '/');
+  if (normalized.includes('\0')) {
+    throw new CbmzError('PATH_TRAVERSAL', `NUL byte in path: ${normalized}`, { relativePath: normalized, rootPath: root });
+  }
+  if (isAbsolute(normalized) || /^[A-Za-z]:/.test(normalized)) {
+    throw new CbmzError('PATH_TRAVERSAL', `Absolute path is not allowed: ${normalized}`, { relativePath: normalized, rootPath: root });
+  }
+  if (normalized.split('/').includes('..')) {
+    throw new CbmzError('PATH_TRAVERSAL', `Parent-directory traversal is not allowed: ${normalized}`, {
+      relativePath: normalized,
+      rootPath: root,
+    });
+  }
+
+  const absolute = resolve(root, normalized);
+  const relToRoot = relative(root, absolute);
+  if (relToRoot === '..' || relToRoot.startsWith(`..${sep}`) || isAbsolute(relToRoot)) {
+    throw new CbmzError('PATH_TRAVERSAL', `Path escapes the corpus root: ${normalized}`, {
+      relativePath: normalized,
+      rootPath: root,
+    });
+  }
+
+  const allowed = options.extensions ?? BOUNDARY_LIMITS.SUPPORTED_EXTENSIONS;
+  const ext = extname(absolute).toLowerCase();
+  if (!allowed.includes(ext)) {
+    throw new CbmzError('UNSUPPORTED_INPUT_PATH', `Unsupported input path extension "${ext || '(none)'}": ${normalized}`, {
+      relativePath: normalized,
+      rootPath: root,
+      extension: ext,
+      allowedExtensions: [...allowed],
+    });
+  }
+  return { relativePath: relToRoot.split(sep).join('/'), absolutePath: absolute };
+}
