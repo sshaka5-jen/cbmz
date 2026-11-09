@@ -170,3 +170,51 @@ export function validateTextualBoundaries(text) {
 }
 
 /** Validate a single boundary value by code, throwing a structured CbmzError on violation. */
+export function validateBoundary(code, value, options = {}) {
+  const limits = options.limits ?? BOUNDARY_LIMITS;
+  let finding = null;
+  switch (code) {
+    case ERROR_CODES.EMPTY_FILE:
+    case ERROR_CODES.FILE_TOO_LARGE:
+      finding = validateFileSize(value, limits);
+      break;
+    case ERROR_CODES.INVALID_YEAR:
+      finding = validateYear(value, limits);
+      break;
+    case ERROR_CODES.MISSING_TITLE:
+      if (typeof value !== 'string' || value.trim().length === 0) {
+        finding = createFinding(code, options.message ?? 'Missing article title');
+      }
+      break;
+    case ERROR_CODES.MISSING_SOURCE:
+      if (value === null || value === undefined || (typeof value === 'string' && value.trim().length === 0)) {
+        finding = createFinding(code, options.message ?? 'Missing article source');
+      }
+      break;
+    case ERROR_CODES.EMPTY_BODY:
+      if (typeof value !== 'string' || value.trim().length === 0) {
+        finding = createFinding(code, options.message ?? 'Empty article body');
+      }
+      break;
+    case ERROR_CODES.TITLE_TOO_LONG:
+      finding = validateMetadataLengths(value, null, limits).find((item) => item.code === code) ?? null;
+      break;
+    case ERROR_CODES.SOURCE_TOO_LONG:
+      finding = validateMetadataLengths(null, value, limits).find((item) => item.code === code) ?? null;
+      break;
+    case ERROR_CODES.BOM_DETECTED:
+    case ERROR_CODES.ZERO_WIDTH_CHARACTERS:
+      finding = validateTextualBoundaries(value).find((item) => item.code === code) ?? null;
+      break;
+    case ERROR_CODES.UNSUPPORTED_INPUT_PATH:
+    case ERROR_CODES.PATH_TRAVERSAL:
+      checkPathWithinRoot(value, options.rootPath ?? '.');
+      return null;
+    default:
+      throw new CbmzError('INVALID_ARGUMENT', `Unsupported boundary check: ${code}`, { code });
+  }
+  if (finding) {
+    throw new CbmzError(finding.code, finding.message, { ...finding.context, ...options.context });
+  }
+  return null;
+}
