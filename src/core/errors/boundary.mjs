@@ -132,3 +132,41 @@ export function validateYear(year, limits = BOUNDARY_LIMITS) {
   }
   return null;
 }
+
+/** Validate title and source lengths against schema limits. */
+export function validateMetadataLengths(title, source, limits = BOUNDARY_LIMITS) {
+  const findings = [];
+  if (typeof title === 'string' && title.length > limits.MAX_TITLE_CHARS) {
+    findings.push(createFinding(
+      ERROR_CODES.TITLE_TOO_LONG,
+      `Title length ${title.length} exceeds limit ${limits.MAX_TITLE_CHARS}`,
+      { length: title.length, maxLength: limits.MAX_TITLE_CHARS },
+    ));
+  }
+  if (typeof source === 'string' && source.length > limits.MAX_SOURCE_CHARS) {
+    findings.push(createFinding(
+      ERROR_CODES.SOURCE_TOO_LONG,
+      `Source length ${source.length} exceeds limit ${limits.MAX_SOURCE_CHARS}`,
+      { length: source.length, maxLength: limits.MAX_SOURCE_CHARS },
+    ));
+  }
+  return findings;
+}
+
+/** Validate textual boundaries: BOM and zero-width characters. */
+export function validateTextualBoundaries(text) {
+  const findings = [];
+  if (typeof text !== 'string') return findings;
+  if (BOM_RE.test(text)) {
+    findings.push(createFinding(ERROR_CODES.BOM_DETECTED, 'Text starts with a UTF-8 BOM (U+FEFF)'));
+  }
+  if (ZERO_WIDTH_RE.test(text)) {
+    findings.push(createFinding(
+      ERROR_CODES.ZERO_WIDTH_CHARACTERS,
+      'Text contains zero-width or invisible characters',
+    ));
+  }
+  return findings;
+}
+
+/** Validate a single boundary value by code, throwing a structured CbmzError on violation. */
