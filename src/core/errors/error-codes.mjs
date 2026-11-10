@@ -52,3 +52,31 @@ export const SEVERITIES = Object.freeze({
 });
 
 /** Codes that are fatal article-level errors (article status = malformed). */
+export const ARTICLE_ERROR_CODES = Object.freeze(new Set([
+  ERROR_CODES.INVALID_UTF8,
+  ERROR_CODES.EMPTY_FILE,
+  ERROR_CODES.EMPTY_BODY,
+  ERROR_CODES.FILE_TOO_LARGE,
+  ERROR_CODES.MISSING_TITLE,
+  ERROR_CODES.INVALID_YEAR,
+  ERROR_CODES.INVALID_DATE,
+  ERROR_CODES.TITLE_TOO_LONG,
+  ERROR_CODES.SOURCE_TOO_LONG,
+  ERROR_CODES.DUPLICATE_ID,
+  ERROR_CODES.DUPLICATE_FILENAME,
+  ERROR_CODES.UNSUPPORTED_INPUT_PATH,
+  ERROR_CODES.NON_MARKDOWN_FILE,
+  ERROR_CODES.PATH_TRAVERSAL,
+  ERROR_CODES.UNREADABLE_FILE,
+]));
+
+/** Codes that are non-fatal article-level warnings (article status = incomplete). */
+export const ARTICLE_WARNING_CODES = Object.freeze(new Set([
+  ERROR_CODES.BOM_DETECTED,
+  ERROR_CODES.ZERO_WIDTH_CHARACTERS,
+  ERROR_CODES.MISSING_SOURCE,
+  ERROR_CODES.MISSING_DATE,
+  ERROR_CODES.YEAR_MISMATCH,
+]));
+
+/** Codes that stop the entire run in fail-fast mode. */
