@@ -80,3 +80,44 @@ export const ARTICLE_WARNING_CODES = Object.freeze(new Set([
 ]));
 
 /** Codes that stop the entire run in fail-fast mode. */
+export const FATAL_CODES = Object.freeze(new Set([
+  ERROR_CODES.ROOT_NOT_FOUND,
+  ERROR_CODES.ROOT_NOT_DIRECTORY,
+  ERROR_CODES.EMPTY_CORPUS,
+  ERROR_CODES.INVALID_ARGUMENT,
+  ERROR_CODES.INVALID_ARTICLE_JSON,
+  ERROR_CODES.VALIDATION_ERROR,
+  ERROR_CODES.PATH_TRAVERSAL,
+  ERROR_CODES.INTERNAL_ERROR,
+]));
+
+/** Default human-readable descriptions for structured codes. */
+export const ERROR_MESSAGES = Object.freeze({
+  [ERROR_CODES.INVALID_UTF8]: 'File is not valid UTF-8',
+  [ERROR_CODES.BOM_DETECTED]: 'File contains a UTF-8 byte-order mark',
+  [ERROR_CODES.ZERO_WIDTH_CHARACTERS]: 'File contains zero-width or invisible characters',
+  [ERROR_CODES.EMPTY_FILE]: 'File is empty',
+  [ERROR_CODES.EMPTY_BODY]: 'Article body is empty',
+  [ERROR_CODES.FILE_TOO_LARGE]: 'File exceeds the configured maximum size',
+  [ERROR_CODES.TITLE_TOO_LONG]: 'Article title exceeds the maximum length',
+  [ERROR_CODES.SOURCE_TOO_LONG]: 'Article source exceeds the maximum length',
+  [ERROR_CODES.MISSING_TITLE]: 'No usable title found',
+  [ERROR_CODES.MISSING_SOURCE]: 'No usable source found',
+  [ERROR_CODES.MISSING_DATE]: 'No usable date found',
+  [ERROR_CODES.INVALID_YEAR]: 'Year is outside the supported range',
+  [ERROR_CODES.INVALID_DATE]: 'Date or timestamp is not a valid calendar value',
+  [ERROR_CODES.YEAR_MISMATCH]: 'Filename year differs from body year',
+  [ERROR_CODES.DUPLICATE_ID]: 'Duplicate stable article ID',
+  [ERROR_CODES.DUPLICATE_FILENAME]: 'Duplicate normalized filename',
+  [ERROR_CODES.UNSUPPORTED_INPUT_PATH]: 'Input path is not a supported Markdown file',
+  [ERROR_CODES.NON_MARKDOWN_FILE]: 'File is not Markdown',
+  [ERROR_CODES.PATH_TRAVERSAL]: 'Path escapes the corpus root',
+  [ERROR_CODES.UNREADABLE_FILE]: 'File cannot be read',
+  [ERROR_CODES.ROOT_NOT_FOUND]: 'Corpus root does not exist',
+  [ERROR_CODES.ROOT_NOT_DIRECTORY]: 'Corpus root is not a directory',
+  [ERROR_CODES.EMPTY_CORPUS]: 'No Markdown files found in corpus',
+  [ERROR_CODES.INVALID_ARGUMENT]: 'Invalid CLI argument',
+  [ERROR_CODES.INVALID_ARTICLE_JSON]: 'Cannot parse article JSON',
+  [ERROR_CODES.VALIDATION_ERROR]: 'Article validation failed',
+  [ERROR_CODES.INTERNAL_ERROR]: 'Unexpected internal error',
+});
