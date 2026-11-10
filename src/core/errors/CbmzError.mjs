@@ -80,3 +80,11 @@ export class CbmzError extends Error {
     });
   }
 }
+
+/** Format a structured error as a single-line diagnostic string for CLI output. */
+export function formatError(error) {
+  const normalized = CbmzError.from(error);
+  const parts = [`[${normalized.code}] ${normalized.message}`];
+  if (normalized.context.relativePath) parts.push(`(${normalized.context.relativePath})`);
+  return parts.join(' ');
+}
