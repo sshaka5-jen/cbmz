@@ -88,3 +88,11 @@ export function formatError(error) {
   if (normalized.context.relativePath) parts.push(`(${normalized.context.relativePath})`);
   return parts.join(' ');
 }
+
+/** Build a structured error for a path violation. */
+export function pathTraversalError(relativePath, rootPath) {
+  return new CbmzError('PATH_TRAVERSAL', `Path escapes the corpus root: ${relativePath}`, {
+    relativePath,
+    rootPath,
+  });
+}
