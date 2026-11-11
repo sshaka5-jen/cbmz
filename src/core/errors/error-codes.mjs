@@ -121,3 +121,20 @@ export const ERROR_MESSAGES = Object.freeze({
   [ERROR_CODES.VALIDATION_ERROR]: 'Article validation failed',
   [ERROR_CODES.INTERNAL_ERROR]: 'Unexpected internal error',
 });
+
+/** Return true when a value is a known structured error code. */
+export function isErrorCode(code) {
+  return typeof code === 'string' && Object.hasOwn(ERROR_MESSAGES, code);
+}
+
+/** Return the default severity for a structured error code. */
+export function severityForCode(code) {
+  if (ARTICLE_ERROR_CODES.has(code)) return SEVERITIES.ERROR;
+  if (ARTICLE_WARNING_CODES.has(code)) return SEVERITIES.WARNING;
+  return SEVERITIES.ERROR;
+}
+
+/** Return whether a structured error code is fatal to the whole run. */
+export function isFatalCode(code) {
+  return FATAL_CODES.has(code);
+}
