@@ -22,3 +22,15 @@ export function parseExecutionMode(value = ExecutionMode.FAIL_FAST) {
     allowedModes: Object.values(ExecutionMode),
   });
 }
+
+/**
+ * Run an array of boundary checks under the selected execution mode.
+ *
+ * Each check is a thunk returning `null` (pass), a finding object, an array of
+ * findings, or throwing a `CbmzError`. In `fail-fast`, the first error or
+ * error-severity finding throws immediately; in `continue-on-error`, all
+ * checks run and structured errors are collected.
+ *
+ * @param {Array<() => any>} checks
+ * @param {{ mode?: string, context?: object }} options
+ */
