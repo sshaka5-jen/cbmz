@@ -34,3 +34,59 @@ export function parseExecutionMode(value = ExecutionMode.FAIL_FAST) {
  * @param {Array<() => any>} checks
  * @param {{ mode?: string, context?: object }} options
  */
+export function executeBoundaryChecks(checks, options = {}) {
+  const mode = parseExecutionMode(options.mode);
+  const errors = [];
+  const findings = [];
+  let passed = 0;
+
+  for (let i = 0; i < checks.length; i += 1) {
+    let result;
+    try {
+      result = checks[i]();
+    } catch (cause) {
+      const error = CbmzError.from(cause, options.context);
+      if (mode === ExecutionMode.FAIL_FAST) throw error;
+      errors.push(error.toJSON());
+      continue;
+    }
+    const items = Array.isArray(result) ? result : [result];
+    let failed = false;
+    for (const item of items) {
+      if (!item) continue;
+      if (item instanceof CbmzError) {
+        const error = CbmzError.from(item, options.context);
+        if (mode === ExecutionMode.FAIL_FAST) throw error;
+        errors.push(error.toJSON());
+        failed = true;
+        continue;
+      }
+      const normalized = toIssue(item);
+      findings.push(normalized);
+      if (normalized.severity === 'error') {
+        failed = true;
+        if (mode === ExecutionMode.FAIL_FAST) {
+          throw new CbmzError(normalized.code, normalized.message, {
+            ...options.context,
+            ...(item.context ?? {}),
+          });
+        }
+        errors.push(new CbmzError(normalized.code, normalized.message, {
+          ...options.context,
+          ...(item.context ?? {}),
+        }).toJSON());
+      }
+    }
+    if (!failed) passed += 1;
+  }
+
+  return {
+    mode,
+    passed,
+    errors,
+    findings,
+    errorCount: errors.length,
+    warningCount: findings.filter((item) => item.severity === 'warning').length,
+    ok: errors.length === 0,
+  };
+}
