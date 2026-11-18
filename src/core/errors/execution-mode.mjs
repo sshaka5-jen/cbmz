@@ -99,3 +99,39 @@ export function executeBoundaryChecks(checks, options = {}) {
  * @param {Array<{ name: string, run: () => any }>} items
  * @param {{ mode?: string, context?: object }} options
  */
+export function runWithMode(items, options = {}) {
+  const mode = parseExecutionMode(options.mode);
+  const results = [];
+  const errors = [];
+  let succeeded = 0;
+
+  for (const item of items) {
+    try {
+      const value = item.run();
+      results.push({ name: item.name, ok: true, value });
+      succeeded += 1;
+    } catch (cause) {
+      const error = CbmzError.from(cause, { ...options.context, item: item.name });
+      if (mode === ExecutionMode.FAIL_FAST || isFatalCode(error.code)) throw error;
+      errors.push(error.toJSON());
+      results.push({ name: item.name, ok: false, error: error.toJSON() });
+    }
+  }
+
+  return {
+    mode,
+    total: items.length,
+    succeeded,
+    failed: errors.length,
+    ok: errors.length === 0,
+    results,
+    errors,
+  };
+}
+
+/** Build a structured aggregated error from a continue-on-error result. */
+export function aggregateErrors(errors, message = 'Multiple boundary validation errors') {
+  const codes = [...new Set(errors.map((error) => error.code ?? ERROR_CODES.INTERNAL_ERROR))].sort();
+  return new CbmzError('VALIDATION_ERROR', `${message}: ${codes.join(', ')}`, { codes, count: errors.length })
+    .withCauses(errors);
+}
