@@ -90,3 +90,12 @@ export function executeBoundaryChecks(checks, options = {}) {
     ok: errors.length === 0,
   };
 }
+
+/**
+ * Execute a batch of named items under a mode, isolating per-item failures.
+ * `continue-on-error` records item errors and continues; `fail-fast` throws on
+ * the first error (including fatal structured code violations).
+ *
+ * @param {Array<{ name: string, run: () => any }>} items
+ * @param {{ mode?: string, context?: object }} options
+ */
