@@ -37,3 +37,32 @@ export function validateInputPathEntry(inputPath, rootPath, options = {}) {
     return { ok: false, relativePath: inputPath, error: error.toJSON() };
   }
 }
+
+/**
+ * Validate a batch of input paths under fail-fast or continue-on-error mode.
+ * Returns a deterministic summary of accepted and rejected paths.
+ */
+export function validateInputPaths(paths, rootPath, options = {}) {
+  const mode = options.mode ?? ExecutionMode.CONTINUE_ON_ERROR;
+  if (mode !== ExecutionMode.FAIL_FAST && mode !== ExecutionMode.CONTINUE_ON_ERROR) {
+    throw new CbmzError('INVALID_ARGUMENT', `Unknown execution mode: ${mode}`, { mode });
+  }
+  validateCorpusRoot(rootPath);
+  if (!Array.isArray(paths)) {
+    throw new CbmzError('INVALID_ARGUMENT', 'Input paths must be an array', { mode });
+  }
+  const accepted = [];
+  const rejected = [];
+  for (const inputPath of paths) {
+    const result = validateInputPathEntry(inputPath, rootPath, { ...options, mode });
+    if (result.ok) accepted.push({ relativePath: result.relativePath, absolutePath: result.absolutePath });
+    else rejected.push(result.error);
+  }
+  return {
+    mode,
+    ok: rejected.length === 0,
+    total: paths.length,
+    accepted,
+    rejected,
+  };
+}
