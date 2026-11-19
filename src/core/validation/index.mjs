@@ -115,3 +115,80 @@ export function decodeUtf8(buffer) {
  * schema-compatible issues, errors are structured `CbmzError` instances.
  * When `throwOnError` is true, throws the first error-severity finding.
  */
+export function validateInputFile(absolutePath, rootPath, options = {}) {
+  const limits = options.limits ?? BOUNDARY_LIMITS;
+  const mode = options.mode ?? ExecutionMode.CONTINUE_ON_ERROR;
+  const filename = basename(absolutePath);
+  const relPath = relative(resolve(rootPath), resolve(absolutePath)).split(sep).join('/');
+  const context = { relativePath: relPath, filename };
+  const findings = [];
+  const errors = [];
+  const record = (finding) => {
+    if (!finding) return;
+    findings.push(toIssue(finding));
+    if (finding.severity === SEVERITIES.ERROR) {
+      errors.push(new CbmzError(finding.code, finding.message, { ...context, ...(finding.context ?? {}) }));
+    }
+  };
+
+  const ext = extname(filename).toLowerCase();
+  if (!limits.SUPPORTED_EXTENSIONS.includes(ext)) {
+    record(createFinding(ERROR_CODES.UNSUPPORTED_INPUT_PATH, `Unsupported input extension "${ext || '(none)'}": ${filename}`, context));
+  }
+  if (filename.length > limits.MAX_FILENAME_CHARS) {
+    record(createFinding(ERROR_CODES.UNSUPPORTED_INPUT_PATH, `Filename exceeds length limit: ${filename}`, context));
+  }
+  if (relPath.split('/').some((part) => part === '..') || isAbsolute(relPath)) {
+    const error = new CbmzError('PATH_TRAVERSAL', `Path escapes the corpus root: ${relPath}`, context);
+    errors.push(error);
+    findings.push(toIssue(createFinding(ERROR_CODES.PATH_TRAVERSAL, error.message, context)));
+  }
+
+  let buffer = null;
+  let text = '';
+  try {
+    buffer = readFileSync(absolutePath);
+  } catch (cause) {
+    const error = new CbmzError('UNREADABLE_FILE', `Cannot read file ${relPath}: ${cause.message}`, context, { cause });
+    errors.push(error);
+    findings.push(toIssue(createFinding(ERROR_CODES.UNREADABLE_FILE, error.message, context)));
+  }
+
+  if (buffer) {
+    record(validateFileSize(buffer.length, limits));
+    const decoded = decodeUtf8(buffer);
+    text = decoded.text;
+    if (!decoded.validUtf8) {
+      record(createFinding(
+        ERROR_CODES.INVALID_UTF8,
+        `File is not valid UTF-8: ${relPath}`,
+        { ...context, encoding: decoded.encoding },
+      ));
+    }
+    if (decoded.hasBom) {
+      record(createFinding(ERROR_CODES.BOM_DETECTED, `UTF-8 BOM detected at start of ${relPath}`, context));
+    }
+    for (const finding of validateTextualBoundaries(text)) {
+      record({ ...finding, message: `${finding.message}: ${relPath}` });
+    }
+    if (buffer.length > 0 && text.trim().length === 0) {
+      record(createFinding(ERROR_CODES.EMPTY_BODY, `Empty body in: ${relPath}`, context));
+    }
+    if (CONTROL_RE.test(text)) {
+      record(createFinding(ERROR_CODES.ZERO_WIDTH_CHARACTERS, `Unexpected control characters in: ${relPath}`, context));
+    }
+  }
+
+  if (mode === ExecutionMode.FAIL_FAST && errors.length > 0) throw errors[0];
+  return {
+    ok: errors.length === 0,
+    buffer,
+    text,
+    findings,
+    issues: findings,
+    errors,
+    context,
+  };
+}
+
+/** Validate metadata boundaries for a parsed article candidate. */
