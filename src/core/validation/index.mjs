@@ -260,3 +260,69 @@ export function detectDuplicateIdentifiers(articles) {
   }
   return { ok: findings.length === 0, findings };
 }
+
+/** Compute the stable article ID from a POSIX relative path. */
+export function stableArticleId(relativePath) {
+  return `art_${createHash('sha256').update(relativePath.replace(/\\/g, '/')).digest('hex').slice(0, 16)}`;
+}
+
+/**
+ * Validate an entire corpus run with fail-fast or continue-on-error semantics.
+ *
+ * Returns `{ mode, ok, articles, issues, errors, fileCount }`. In fail-fast
+ * mode the first error-severity finding throws a structured `CbmzError`; in
+ * continue-on-error mode offending files are recorded in `errors` and `issues`
+ * while valid/incomplete articles continue to be produced.
+ */
+export function validateCorpus(inputPaths, options = {}) {
+  const mode = parseCorpusMode(options.mode);
+  const rootPath = resolve(options.rootPath ?? '.');
+  const articles = options.articles ?? [];
+  const errors = [];
+  const findings = [];
+  let fileCount = inputPaths.length;
+
+  const checks = inputPaths.map((inputPath) => () => {
+    const validatedPath = validateInputPath(inputPath, rootPath, options);
+    if (options.readFiles === false) return null;
+    const result = validateInputFile(validatedPath.absolutePath, rootPath, { ...options, mode });
+    findings.push(...result.findings);
+    return result.ok ? null : result.errors[0].toJSON();
+  });
+
+  const run = executeBoundaryChecks(checks, { mode, context: { rootPath } });
+  for (const error of run.errors) errors.push(error);
+  fileCount = inputPaths.length;
+
+  if (articles.length > 0) {
+    const duplicates = detectDuplicateIdentifiers(articles);
+    for (const issue of duplicates.findings) {
+      findings.push(issue);
+      const error = new CbmzError(issue.code, issue.message, { relativePath: issue.context?.relativePath });
+      if (mode === ExecutionMode.FAIL_FAST) throw error;
+      errors.push(error.toJSON());
+    }
+  }
+
+  return {
+    mode,
+    ok: errors.length === 0,
+    fileCount,
+    articles,
+    findings,
+    errors,
+  };
+}
+
+/** Parse and validate a mode for corpus validation. */
+function parseCorpusMode(mode) {
+  if (mode === undefined || mode === null) return ExecutionMode.CONTINUE_ON_ERROR;
+  if (mode === ExecutionMode.FAIL_FAST || mode === ExecutionMode.CONTINUE_ON_ERROR) return mode;
+  throw new CbmzError('INVALID_ARGUMENT', `Unknown execution mode: ${mode}`, {
+    mode,
+    allowedModes: Object.values(ExecutionMode),
+  });
+}
+
+/** Re-export unicode and byte inspection helpers from the inventory module. */
+export { analyzeBytes, detectSuspiciousUnicode };
