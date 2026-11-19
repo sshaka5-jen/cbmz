@@ -91,3 +91,27 @@ export function validateInputPath(inputPath, rootPath, options = {}) {
   }
   return { relativePath: checked.relativePath, absolutePath: absPath };
 }
+
+/** Decode raw bytes with strict UTF-8 validation, returning text and encoding flags. */
+export function decodeUtf8(buffer) {
+  if (!Buffer.isBuffer(buffer)) {
+    throw new CbmzError('INVALID_ARGUMENT', 'decodeUtf8 expects a Buffer');
+  }
+  let validUtf8 = true;
+  try {
+    UTF8_DECODER.decode(buffer);
+  } catch {
+    validUtf8 = false;
+  }
+  const hasBom = buffer.length >= 3 && buffer[0] === 0xef && buffer[1] === 0xbb && buffer[2] === 0xbf;
+  const text = (validUtf8 ? LOOSE_DECODER : new TextDecoder('latin1')).decode(buffer);
+  return { validUtf8, hasBom, text, encoding: !validUtf8 ? 'non-utf8' : hasBom ? 'utf-8-bom' : 'utf-8' };
+}
+
+/**
+ * Validate all input boundaries for a corpus Markdown file.
+ *
+ * Returns `{ ok, buffer, text, findings, issues, errors }`; findings are
+ * schema-compatible issues, errors are structured `CbmzError` instances.
+ * When `throwOnError` is true, throws the first error-severity finding.
+ */
