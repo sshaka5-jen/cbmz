@@ -192,3 +192,71 @@ export function validateInputFile(absolutePath, rootPath, options = {}) {
 }
 
 /** Validate metadata boundaries for a parsed article candidate. */
+export function validateArticleBoundaries(fields, options = {}) {
+  const limits = options.limits ?? BOUNDARY_LIMITS;
+  const context = options.context ?? {};
+  const findings = [];
+  const add = (finding) => {
+    if (finding) findings.push(toIssue(finding));
+  };
+
+  const title = typeof fields.title === 'string' ? fields.title.trim() : '';
+  const source = typeof fields.source === 'string' ? fields.source.trim() : null;
+  if (!title) add(createFinding(ERROR_CODES.MISSING_TITLE, options.titleMessage ?? 'No usable title', context));
+  if (!source) add(createFinding(ERROR_CODES.MISSING_SOURCE, options.sourceMessage ?? 'No usable source', context));
+  for (const finding of validateMetadataLengths(title, source, limits)) add(finding);
+
+  const year = fields.filenameYear ?? null;
+  add(validateYear(year, limits));
+  if (fields.date !== null && fields.date !== undefined && !isValidCalendarDate(fields.date)) {
+    add(createFinding(ERROR_CODES.INVALID_DATE, `Invalid calendar date: ${fields.date}`, { ...context, date: fields.date }));
+  }
+  if (fields.updatedAt !== null && fields.updatedAt !== undefined && !isValidTimestamp(fields.updatedAt)) {
+    add(createFinding(ERROR_CODES.INVALID_DATE, `Invalid timestamp: ${fields.updatedAt}`, { ...context, updatedAt: fields.updatedAt }));
+  }
+  if (typeof fields.body === 'string' && fields.body.trim().length === 0) {
+    add(createFinding(ERROR_CODES.EMPTY_BODY, 'Empty article body', context));
+  }
+  if (typeof fields.body === 'string' && Buffer.byteLength(fields.body, 'utf8') > limits.MAX_FILE_BYTES) {
+    add(createFinding(ERROR_CODES.FILE_TOO_LARGE, 'Article body exceeds the maximum size', context));
+  }
+  for (const finding of validateTextualBoundaries(title)) {
+    add({ ...finding, message: `Title ${finding.message.toLowerCase()}` });
+  }
+  return { ok: findings.every((item) => item.severity !== SEVERITIES.ERROR), findings };
+}
+
+/** Detect duplicate stable IDs and duplicate normalized filenames across articles. */
+export function detectDuplicateIdentifiers(articles) {
+  const ids = new Map();
+  const filenames = new Map();
+  const findings = [];
+
+  for (const article of articles) {
+    const context = { relativePath: article.relativePath, id: article.id };
+    if (article.id) {
+      if (ids.has(article.id)) {
+        findings.push(toIssue(createFinding(
+          ERROR_CODES.DUPLICATE_ID,
+          `Duplicate article ID ${article.id}: ${article.relativePath} and ${ids.get(article.id)}`,
+          { ...context, firstPath: ids.get(article.id) },
+        )));
+      } else {
+        ids.set(article.id, article.relativePath);
+      }
+    }
+    const key = (article.normalizedFilename ?? '').normalize('NFKC').toLowerCase();
+    if (key) {
+      if (filenames.has(key)) {
+        findings.push(toIssue(createFinding(
+          ERROR_CODES.DUPLICATE_FILENAME,
+          `Duplicate normalized filename: ${article.relativePath} and ${filenames.get(key)}`,
+          { ...context, normalizedFilename: article.normalizedFilename, firstPath: filenames.get(key) },
+        )));
+      } else {
+        filenames.set(key, article.relativePath);
+      }
+    }
+  }
+  return { ok: findings.length === 0, findings };
+}
