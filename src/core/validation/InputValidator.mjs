@@ -66,3 +66,37 @@ export function validateInputPaths(paths, rootPath, options = {}) {
     rejected,
   };
 }
+
+/**
+ * Safely resolve a relative path against a root, rejecting traversal or symlinks.
+ * Useful for CLI `--corpus` and `--out` arguments that must stay within a workspace.
+ */
+export function resolveSafeRelativePath(relativePath, rootPath) {
+  const root = resolve(rootPath);
+  if (typeof relativePath !== 'string' || relativePath.length === 0) {
+    throw new CbmzError('UNSUPPORTED_INPUT_PATH', 'Path must be a non-empty string', { rootPath: root });
+  }
+  if (isAbsolute(relativePath) || relativePath.includes('\0') || relativePath.replace(/\\/g, '/').split('/').includes('..')) {
+    throw new CbmzError('PATH_TRAVERSAL', `Path escapes the allowed root: ${relativePath}`, {
+      relativePath,
+      rootPath: root,
+    });
+  }
+  const checked = checkPathWithinRoot(relativePath, root, { extensions: ['*'] });
+  const lstat = lstatSync(checked.absolutePath, { throwIfNoEntry: false });
+  if (lstat?.isSymbolicLink()) {
+    throw new CbmzError('PATH_TRAVERSAL', `Symlink is not allowed: ${relativePath}`, { relativePath, rootPath: root });
+  }
+  if (existsSync(checked.absolutePath)) {
+    const realRel = relative(realpathSync(root), realpathSync(checked.absolutePath));
+    if (realRel === '..' || realRel.startsWith(`..${sep}`) || isAbsolute(realRel)) {
+      throw new CbmzError('PATH_TRAVERSAL', `Resolved path escapes the allowed root: ${relativePath}`, {
+        relativePath,
+        rootPath: root,
+      });
+    }
+  }
+  return checked.absolutePath;
+}
+
+export { ERROR_CODES, extname, runWithMode };
