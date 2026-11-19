@@ -1,0 +1,93 @@
+/**
+ * Boundary validation for corpus ingestion inputs.
+ *
+ * Provides structured checks for encoding, BOM/zero-width characters, file
+ * size, metadata, years, duplicate IDs, unsupported paths and path traversal,
+ * plus fail-fast / continue-on-error execution orchestration.
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, lstatSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { basename, extname, isAbsolute, relative, resolve, sep } from 'node:path';
+import { CbmzError } from '../errors/CbmzError.mjs';
+import {
+  BOUNDARY_LIMITS,
+  ZERO_WIDTH_RE,
+  checkPathWithinRoot,
+  createFinding,
+  toIssue,
+  validateFileSize,
+  validateMetadataLengths,
+  validateTextualBoundaries,
+  validateYear,
+} from '../errors/boundary.mjs';
+import { ERROR_CODES, SEVERITIES } from '../errors/error-codes.mjs';
+import { ExecutionMode, executeBoundaryChecks, runWithMode } from '../errors/execution-mode.mjs';
+import { analyzeBytes, detectSuspiciousUnicode } from '../../../scripts/inventory-corpus.mjs';
+import { isValidCalendarDate, isValidTimestamp } from '../model/Article.mjs';
+
+const CONTROL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+const UTF8_DECODER = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+const LOOSE_DECODER = new TextDecoder('utf-8', { fatal: false, ignoreBOM: true });
+
+export { BOUNDARY_LIMITS, ExecutionMode, executeBoundaryChecks, runWithMode };
+
+/** Check whether a path component or relative path escapes the root via symlink or traversal. */
+export function validateInputPath(inputPath, rootPath, options = {}) {
+  const root = resolve(rootPath);
+  if (!existsSync(root)) {
+    throw new CbmzError('ROOT_NOT_FOUND', `Corpus root does not exist: ${root}`, { rootPath: root });
+  }
+  if (!statSync(root).isDirectory()) {
+    throw new CbmzError('ROOT_NOT_DIRECTORY', `Corpus root is not a directory: ${root}`, { rootPath: root });
+  }
+  if (typeof inputPath !== 'string' || inputPath.length === 0) {
+    throw new CbmzError('UNSUPPORTED_INPUT_PATH', 'Input path must be a non-empty string', { rootPath: root });
+  }
+  if (inputPath.includes('\0')) {
+    throw new CbmzError('PATH_TRAVERSAL', `NUL byte in path: ${inputPath}`, { relativePath: inputPath, rootPath: root });
+  }
+  const relText = inputPath.replace(/\\/g, '/');
+  if (isAbsolute(relText) || /^[A-Za-z]:/.test(relText) || relText.split('/').includes('..')) {
+    throw new CbmzError('PATH_TRAVERSAL', `Path escapes the corpus root: ${inputPath}`, {
+      relativePath: inputPath,
+      rootPath: root,
+    });
+  }
+  const checked = checkPathWithinRoot(relText, root, options);
+  const absPath = checked.absolutePath;
+  if (!existsSync(absPath)) {
+    throw new CbmzError('UNREADABLE_FILE', `Input file does not exist: ${checked.relativePath}`, {
+      relativePath: checked.relativePath,
+      rootPath: root,
+    });
+  }
+  const lstat = lstatSync(absPath);
+  if (lstat.isSymbolicLink()) {
+    throw new CbmzError('PATH_TRAVERSAL', `Symlink inputs are not allowed: ${checked.relativePath}`, {
+      relativePath: checked.relativePath,
+      rootPath: root,
+    });
+  }
+  if (!lstat.isFile()) {
+    throw new CbmzError('UNSUPPORTED_INPUT_PATH', `Input path is not a regular file: ${checked.relativePath}`, {
+      relativePath: checked.relativePath,
+      rootPath: root,
+    });
+  }
+  if (checked.relativePath.length > BOUNDARY_LIMITS.MAX_RELATIVE_PATH_CHARS) {
+    throw new CbmzError('UNSUPPORTED_INPUT_PATH', `Relative path exceeds length limit: ${checked.relativePath}`, {
+      relativePath: checked.relativePath,
+      rootPath: root,
+    });
+  }
+  const realRoot = realpathSync(root);
+  const realFile = realpathSync(absPath);
+  const realRel = relative(realRoot, realFile);
+  if (realRel === '..' || realRel.startsWith(`..${sep}`) || isAbsolute(realRel)) {
+    throw new CbmzError('PATH_TRAVERSAL', `Resolved path escapes the corpus root: ${checked.relativePath}`, {
+      relativePath: checked.relativePath,
+      rootPath: root,
+    });
+  }
+  return { relativePath: checked.relativePath, absolutePath: absPath };
+}
