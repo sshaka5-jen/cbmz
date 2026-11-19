@@ -16,3 +16,24 @@ import { validateInputPath } from './index.mjs';
 export const SUPPORTED_EXTENSIONS = BOUNDARY_LIMITS.SUPPORTED_EXTENSIONS;
 
 /** Validate that a corpus root exists and is a real directory. */
+export function validateCorpusRoot(rootPath) {
+  const root = resolve(rootPath);
+  if (!existsSync(root)) {
+    throw new CbmzError('ROOT_NOT_FOUND', `Corpus root does not exist: ${root}`, { rootPath: root });
+  }
+  if (!statSync(root).isDirectory()) {
+    throw new CbmzError('ROOT_NOT_DIRECTORY', `Corpus root is not a directory: ${root}`, { rootPath: root });
+  }
+  return { rootPath: root, realRootPath: realpathSync(root) };
+}
+
+/** Validate one input path relative to root, with optional mode-driven error capture. */
+export function validateInputPathEntry(inputPath, rootPath, options = {}) {
+  try {
+    return { ok: true, ...validateInputPath(inputPath, rootPath, options) };
+  } catch (cause) {
+    const error = CbmzError.from(cause, { relativePath: inputPath, rootPath: resolve(rootPath) });
+    if (options.mode === ExecutionMode.FAIL_FAST) throw error;
+    return { ok: false, relativePath: inputPath, error: error.toJSON() };
+  }
+}
