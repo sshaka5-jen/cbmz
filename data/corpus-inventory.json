@@ -42344,10 +42344,10 @@
       "stem": "2026-秒懂热点-快3规律计划-黄金财经",
       "normalizedStem": "2026秒懂热点快3规律计划黄金财经",
       "detectedYear": 2026,
-      "title": "秒懂全科普：快3计划师官网",
-      "source": "虎扑投票",
+      "title": "-秒懂热点-快3规律计划-黄金财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -42484,178 +42484,25 @@
         ],
         "totalOccurrences": 46
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026秒懂热点：快3规律计划--黄金财经.md",
-      "relativePath": "2026秒懂热点：快3规律计划--黄金财经.md",
-      "sizeBytes": 3819,
-      "sha256": "1e2dfbb0f5ff5303a44e9b80357b25555991ea9254308652ef2cf5e442fa508c",
-      "encoding": "utf-8",
-      "validUtf8": true,
-      "hasBom": false,
-      "lineEndings": "crlf",
-      "stem": "2026秒懂热点：快3规律计划--黄金财经",
-      "normalizedStem": "2026秒懂热点快3规律计划黄金财经",
-      "detectedYear": 2026,
-      "title": "秒懂热点：快3规律计划",
-      "source": "黄金财经",
-      "hasYearPrefix": true,
-      "hasSourceSuffix": true,
-      "recoveredFromInvisibleChars": false,
-      "bodyYear": 2026,
-      "updatedAt": "2026-09-06T15:28:20",
-      "yearMismatch": false,
-      "suspiciousUnicode": {
-        "filename": [],
-        "content": [
-          {
-            "codePoint": "U+0332",
-            "char": "̲",
-            "category": "combining",
-            "label": "combining-diacritical-mark",
-            "count": 24
-          },
-          {
-            "codePoint": "U+1D5D9",
-            "char": "𝗙",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D5DB",
-            "char": "𝗛",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D5F0",
-            "char": "𝗰",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D7EF",
-            "char": "𝟯",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D7F2",
-            "char": "𝟲",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D405",
-            "char": "𝐅",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D407",
-            "char": "𝐇",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D408",
-            "char": "𝐈",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D40F",
-            "char": "𝐏",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D415",
-            "char": "𝐕",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D5DC",
-            "char": "𝗜",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D5E3",
-            "char": "𝗣",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D5E9",
-            "char": "𝗩",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D7D3",
-            "char": "𝟓",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D7D7",
-            "char": "𝟗",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D7F5",
-            "char": "𝟵",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+FEFF",
-            "char": "﻿",
-            "category": "bom",
-            "label": "byte-order-mark / zero-width-no-break-space",
-            "count": 1
-          }
-        ],
-        "totalOccurrences": 46
-      },
-      "isDuplicateStem": false
-    },
-    {
-      "filename": "2026秒懂三分钟：全国快3开奖平台--盛辉财经.md",
-      "relativePath": "2026秒懂三分钟：全国快3开奖平台--盛辉财经.md",
+      "filename": "2026-秒懂三分钟-全国快3开奖平台-盛辉财经.md",
+      "relativePath": "2026/2026-秒懂三分钟-全国快3开奖平台-盛辉财经.md",
       "sizeBytes": 3821,
       "sha256": "3846ef8a869601d7659d5f58c9bf70adbfe74a06c9dd690bc4c25e3b67d042e0",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026秒懂三分钟：全国快3开奖平台--盛辉财经",
+      "stem": "2026-秒懂三分钟-全国快3开奖平台-盛辉财经",
       "normalizedStem": "2026秒懂三分钟全国快3开奖平台盛辉财经",
       "detectedYear": 2026,
-      "title": "秒懂三分钟：全国快3开奖平台",
-      "source": "盛辉财经",
+      "title": "-秒懂三分钟-全国快3开奖平台-盛辉财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -42785,24 +42632,25 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026秒懂深趋势：快3助赢计划正规平台--股票人财经.md",
-      "relativePath": "2026秒懂深趋势：快3助赢计划正规平台--股票人财经.md",
+      "filename": "2026-秒懂深趋势-快3助赢计划正规平台-股票人财经.md",
+      "relativePath": "2026/2026-秒懂深趋势-快3助赢计划正规平台-股票人财经.md",
       "sizeBytes": 3812,
       "sha256": "c12705bb44e35c01d17eb2c5d6110fae0034a4b3a13faa08cc04924ab6764c99",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026秒懂深趋势：快3助赢计划正规平台--股票人财经",
+      "stem": "2026-秒懂深趋势-快3助赢计划正规平台-股票人财经",
       "normalizedStem": "2026秒懂深趋势快3助赢计划正规平台股票人财经",
       "detectedYear": 2026,
-      "title": "秒懂深趋势：快3助赢计划正规平台",
-      "source": "股票人财经",
+      "title": "-秒懂深趋势-快3助赢计划正规平台-股票人财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -42932,24 +42780,25 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026秒懂速报：快3计划官网入口--鸿图财经.md",
-      "relativePath": "2026秒懂速报：快3计划官网入口--鸿图财经.md",
+      "filename": "2026-秒懂速报-快3计划官网入口-鸿图财经.md",
+      "relativePath": "2026/2026-秒懂速报-快3计划官网入口-鸿图财经.md",
       "sizeBytes": 3828,
       "sha256": "5e3dbe357cef392d3abf9bd75e6e72bc2a3a6029787c8cdfff8fdc401bad0dc4",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026秒懂速报：快3计划官网入口--鸿图财经",
+      "stem": "2026-秒懂速报-快3计划官网入口-鸿图财经",
       "normalizedStem": "2026秒懂速报快3计划官网入口鸿图财经",
       "detectedYear": 2026,
-      "title": "秒懂速报：快3计划官网入口",
-      "source": "鸿图财经",
+      "title": "-秒懂速报-快3计划官网入口-鸿图财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -43086,24 +42935,25 @@
         ],
         "totalOccurrences": 46
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026秒懂通报：快3平台官网首页--早报财经.md",
-      "relativePath": "2026秒懂通报：快3平台官网首页--早报财经.md",
+      "filename": "2026-秒懂通报-快3平台官网首页-早报财经.md",
+      "relativePath": "2026/2026-秒懂通报-快3平台官网首页-早报财经.md",
       "sizeBytes": 3815,
       "sha256": "bd4125d873fa89a40076616fad56a9661d78b432e65de45086033442744e7446",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026秒懂通报：快3平台官网首页--早报财经",
+      "stem": "2026-秒懂通报-快3平台官网首页-早报财经",
       "normalizedStem": "2026秒懂通报快3平台官网首页早报财经",
       "detectedYear": 2026,
-      "title": "秒懂通报：快3平台官网首页",
-      "source": "早报财经",
+      "title": "-秒懂通报-快3平台官网首页-早报财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -43233,24 +43083,25 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026秒懂通透：快3计划平台安全吗--印度财经.md",
-      "relativePath": "2026秒懂通透：快3计划平台安全吗--印度财经.md",
+      "filename": "2026-秒懂通透-快3计划平台安全吗-印度财经.md",
+      "relativePath": "2026/2026-秒懂通透-快3计划平台安全吗-印度财经.md",
       "sizeBytes": 3812,
       "sha256": "c6a016835705fed7040197f8926d6bf9ba13aa4bb6e861a90720cdf8a4f7efc7",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026秒懂通透：快3计划平台安全吗--印度财经",
+      "stem": "2026-秒懂通透-快3计划平台安全吗-印度财经",
       "normalizedStem": "2026秒懂通透快3计划平台安全吗印度财经",
       "detectedYear": 2026,
-      "title": "秒懂通透：快3计划平台安全吗",
-      "source": "印度财经",
+      "title": "-秒懂通透-快3计划平台安全吗-印度财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -43387,24 +43238,25 @@
         ],
         "totalOccurrences": 46
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026秒懂图示：快3计划师官方--金汇财经.md",
-      "relativePath": "2026秒懂图示：快3计划师官方--金汇财经.md",
+      "filename": "2026-秒懂图示-快3计划师官方-金汇财经.md",
+      "relativePath": "2026/2026-秒懂图示-快3计划师官方-金汇财经.md",
       "sizeBytes": 3842,
       "sha256": "beec349fe16378f445ed9034ee1b580bccf1b760d588839a2e611e74604b4af4",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026秒懂图示：快3计划师官方--金汇财经",
+      "stem": "2026-秒懂图示-快3计划师官方-金汇财经",
       "normalizedStem": "2026秒懂图示快3计划师官方金汇财经",
       "detectedYear": 2026,
-      "title": "秒懂图示：快3计划师官方",
-      "source": "金汇财经",
+      "title": "-秒懂图示-快3计划师官方-金汇财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -43534,24 +43386,25 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026秒懂文版：有正规的快3平台吗--盛景财经.md",
-      "relativePath": "2026秒懂文版：有正规的快3平台吗--盛景财经.md",
+      "filename": "2026-秒懂文版-有正规的快3平台吗-盛景财经.md",
+      "relativePath": "2026/2026-秒懂文版-有正规的快3平台吗-盛景财经.md",
       "sizeBytes": 3835,
       "sha256": "cd561caff05424dace5c3b8ef0e92ca860c7a58bc75b29f463fd196038e34092",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026秒懂文版：有正规的快3平台吗--盛景财经",
+      "stem": "2026-秒懂文版-有正规的快3平台吗-盛景财经",
       "normalizedStem": "2026秒懂文版有正规的快3平台吗盛景财经",
       "detectedYear": 2026,
-      "title": "秒懂文版：有正规的快3平台吗",
-      "source": "盛景财经",
+      "title": "-秒懂文版-有正规的快3平台吗-盛景财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -43681,24 +43534,25 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026秒懂文化：快3计划软件--战略观察.md",
-      "relativePath": "2026秒懂文化：快3计划软件--战略观察.md",
+      "filename": "2026-秒懂文化-快3计划软件-战略观察.md",
+      "relativePath": "2026/2026-秒懂文化-快3计划软件-战略观察.md",
       "sizeBytes": 3856,
       "sha256": "cce5950e0e6b0c494e3796051497bc21e53a8ea248e72aebd6551e1339b9b477",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026秒懂文化：快3计划软件--战略观察",
+      "stem": "2026-秒懂文化-快3计划软件-战略观察",
       "normalizedStem": "2026秒懂文化快3计划软件战略观察",
       "detectedYear": 2026,
-      "title": "秒懂文化：快3计划软件",
-      "source": "战略观察",
+      "title": "-秒懂文化-快3计划软件-战略观察",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -43835,7 +43689,163 @@
         ],
         "totalOccurrences": 47
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
+    },
+    {
+      "filename": "2026-秒懂小方法-快3赚钱平台推荐-必应农业.md",
+      "relativePath": "2026/2026-秒懂小方法-快3赚钱平台推荐-必应农业.md",
+      "sizeBytes": 3822,
+      "sha256": "7d6dfee438fdcdbb6b45a30b62c19acde1659d4fd6077abb32614dcd4725405e",
+      "encoding": "utf-8",
+      "validUtf8": true,
+      "hasBom": false,
+      "lineEndings": "crlf",
+      "stem": "2026-秒懂小方法-快3赚钱平台推荐-必应农业",
+      "normalizedStem": "2026秒懂小方法快3赚钱平台推荐必应农业",
+      "detectedYear": 2026,
+      "title": "-秒懂小方法-快3赚钱平台推荐-必应农业",
+      "source": null,
+      "hasYearPrefix": true,
+      "hasSourceSuffix": false,
+      "recoveredFromInvisibleChars": false,
+      "bodyYear": 2026,
+      "updatedAt": "2026-09-06T15:28:20",
+      "yearMismatch": false,
+      "suspiciousUnicode": {
+        "filename": [],
+        "content": [
+          {
+            "codePoint": "U+0332",
+            "char": "̲",
+            "category": "combining",
+            "label": "combining-diacritical-mark",
+            "count": 24
+          },
+          {
+            "codePoint": "U+1D5D9",
+            "char": "𝗙",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D5DB",
+            "char": "𝗛",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D5F0",
+            "char": "𝗰",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D7EF",
+            "char": "𝟯",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D7F2",
+            "char": "𝟲",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D405",
+            "char": "𝐅",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D407",
+            "char": "𝐇",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D408",
+            "char": "𝐈",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D40F",
+            "char": "𝐏",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D415",
+            "char": "𝐕",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D5DC",
+            "char": "𝗜",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D5E3",
+            "char": "𝗣",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D5E9",
+            "char": "𝗩",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D7D3",
+            "char": "𝟓",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D7D7",
+            "char": "𝟗",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D7F5",
+            "char": "𝟵",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+FEFF",
+            "char": "﻿",
+            "category": "bom",
+            "label": "byte-order-mark / zero-width-no-break-space",
+            "count": 1
+          }
+        ],
+        "totalOccurrences": 46
+      },
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
       "filename": "2026秒懂小方法：快3赚钱平台推荐--必应农业.md",
