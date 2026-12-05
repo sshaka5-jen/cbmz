@@ -53878,178 +53878,25 @@
         ],
         "totalOccurrences": 47
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026图解趋势：幸运快3平台下载版本--汇率财经.md",
-      "relativePath": "2026图解趋势：幸运快3平台下载版本--汇率财经.md",
-      "sizeBytes": 3831,
-      "sha256": "cca6d4597c37434b4be8725a850bc22a24354680889d2d094e6c2dbd2e2c958f",
-      "encoding": "utf-8",
-      "validUtf8": true,
-      "hasBom": false,
-      "lineEndings": "crlf",
-      "stem": "2026图解趋势：幸运快3平台下载版本--汇率财经",
-      "normalizedStem": "2026图解趋势幸运快3平台下载版本汇率财经",
-      "detectedYear": 2026,
-      "title": "图解趋势：幸运快3平台下载版本",
-      "source": "汇率财经",
-      "hasYearPrefix": true,
-      "hasSourceSuffix": true,
-      "recoveredFromInvisibleChars": false,
-      "bodyYear": 2026,
-      "updatedAt": "2026-09-06T15:28:20",
-      "yearMismatch": false,
-      "suspiciousUnicode": {
-        "filename": [],
-        "content": [
-          {
-            "codePoint": "U+0332",
-            "char": "̲",
-            "category": "combining",
-            "label": "combining-diacritical-mark",
-            "count": 24
-          },
-          {
-            "codePoint": "U+1D5D9",
-            "char": "𝗙",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D5DB",
-            "char": "𝗛",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D5F0",
-            "char": "𝗰",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D7EF",
-            "char": "𝟯",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D7F2",
-            "char": "𝟲",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 2
-          },
-          {
-            "codePoint": "U+FEFF",
-            "char": "﻿",
-            "category": "bom",
-            "label": "byte-order-mark / zero-width-no-break-space",
-            "count": 2
-          },
-          {
-            "codePoint": "U+1D405",
-            "char": "𝐅",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D407",
-            "char": "𝐇",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D408",
-            "char": "𝐈",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D40F",
-            "char": "𝐏",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D415",
-            "char": "𝐕",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D5DC",
-            "char": "𝗜",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D5E3",
-            "char": "𝗣",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D5E9",
-            "char": "𝗩",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D7D3",
-            "char": "𝟓",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D7D7",
-            "char": "𝟗",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          },
-          {
-            "codePoint": "U+1D7F5",
-            "char": "𝟵",
-            "category": "math-alphanumeric",
-            "label": "mathematical-alphanumeric-symbol",
-            "count": 1
-          }
-        ],
-        "totalOccurrences": 47
-      },
-      "isDuplicateStem": false
-    },
-    {
-      "filename": "2026图解要点：全国快3官方网站--陆军资讯.md",
-      "relativePath": "2026图解要点：全国快3官方网站--陆军资讯.md",
+      "filename": "2026-图解要点-全国快3官方网站-陆军资讯.md",
+      "relativePath": "2026/2026-图解要点-全国快3官方网站-陆军资讯.md",
       "sizeBytes": 3840,
       "sha256": "9a3b9d0b6b4ad505fa91a278b6d32352461b9bb9eab403dc4b1bac3b5c7f1fbb",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026图解要点：全国快3官方网站--陆军资讯",
+      "stem": "2026-图解要点-全国快3官方网站-陆军资讯",
       "normalizedStem": "2026图解要点全国快3官方网站陆军资讯",
       "detectedYear": 2026,
-      "title": "图解要点：全国快3官方网站",
-      "source": "陆军资讯",
+      "title": "-图解要点-全国快3官方网站-陆军资讯",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -54179,24 +54026,25 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026图文指南：彩神快3计划--聊城财经.md",
-      "relativePath": "2026图文指南：彩神快3计划--聊城财经.md",
+      "filename": "2026-图文指南-彩神快3计划-聊城财经.md",
+      "relativePath": "2026/2026-图文指南-彩神快3计划-聊城财经.md",
       "sizeBytes": 3822,
       "sha256": "a0370d926e7b5d45307b7b9921d2ec2ffff6c181c06c7a16c98095154eeb76d4",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026图文指南：彩神快3计划--聊城财经",
+      "stem": "2026-图文指南-彩神快3计划-聊城财经",
       "normalizedStem": "2026图文指南彩神快3计划聊城财经",
       "detectedYear": 2026,
-      "title": "图文指南：彩神快3计划",
-      "source": "聊城财经",
+      "title": "-图文指南-彩神快3计划-聊城财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -54326,24 +54174,25 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026玩家爆料：快3群计划--崛起里财经.md",
-      "relativePath": "2026玩家爆料：快3群计划--崛起里财经.md",
+      "filename": "2026-玩家爆料-快3群计划-崛起里财经.md",
+      "relativePath": "2026/2026-玩家爆料-快3群计划-崛起里财经.md",
       "sizeBytes": 3788,
       "sha256": "ba4a856a2346eec9c5c8a313ae06fc20fc6b7ba6f432db1b685a1b94e3a6b7e8",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026玩家爆料：快3群计划--崛起里财经",
+      "stem": "2026-玩家爆料-快3群计划-崛起里财经",
       "normalizedStem": "2026玩家爆料快3群计划崛起里财经",
       "detectedYear": 2026,
-      "title": "玩家爆料：快3群计划",
-      "source": "崛起里财经",
+      "title": "-玩家爆料-快3群计划-崛起里财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -54473,24 +54322,25 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026网络观察：大小单双平台--华安财经.md",
-      "relativePath": "2026网络观察：大小单双平台--华安财经.md",
+      "filename": "2026-网络观察-大小单双平台-华安财经.md",
+      "relativePath": "2026/2026-网络观察-大小单双平台-华安财经.md",
       "sizeBytes": 3833,
       "sha256": "054a7e9bb381e377583405ff34f452e3a0568d347d1b9fd66ba350f55420222a",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026网络观察：大小单双平台--华安财经",
+      "stem": "2026-网络观察-大小单双平台-华安财经",
       "normalizedStem": "2026网络观察大小单双平台华安财经",
       "detectedYear": 2026,
-      "title": "网络观察：大小单双平台",
-      "source": "华安财经",
+      "title": "-网络观察-大小单双平台-华安财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -54620,24 +54470,25 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026网络汇总：三分快3稳赚公式--福利财经.md",
-      "relativePath": "2026网络汇总：三分快3稳赚公式--福利财经.md",
+      "filename": "2026-网络汇总-三分快3稳赚公式-福利财经.md",
+      "relativePath": "2026/2026-网络汇总-三分快3稳赚公式-福利财经.md",
       "sizeBytes": 3829,
       "sha256": "cce1e021430c732f8274201f346a4f2476e34c3cfd16d130b11b731ead572262",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026网络汇总：三分快3稳赚公式--福利财经",
+      "stem": "2026-网络汇总-三分快3稳赚公式-福利财经",
       "normalizedStem": "2026网络汇总三分快3稳赚公式福利财经",
       "detectedYear": 2026,
-      "title": "网络汇总：三分快3稳赚公式",
-      "source": "福利财经",
+      "title": "-网络汇总-三分快3稳赚公式-福利财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -54774,24 +54625,25 @@
         ],
         "totalOccurrences": 47
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026网络热点：平台快3群带人骗局--如东财经.md",
-      "relativePath": "2026网络热点：平台快3群带人骗局--如东财经.md",
+      "filename": "2026-网络热点-平台快3群带人骗局-如东财经.md",
+      "relativePath": "2026/2026-网络热点-平台快3群带人骗局-如东财经.md",
       "sizeBytes": 3842,
       "sha256": "ffecd33b854d9c6e6a7aa161a9579f35fb4d391a4fee24ed141357a3a8ebca9b",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026网络热点：平台快3群带人骗局--如东财经",
+      "stem": "2026-网络热点-平台快3群带人骗局-如东财经",
       "normalizedStem": "2026网络热点平台快3群带人骗局如东财经",
       "detectedYear": 2026,
-      "title": "网络热点：平台快3群带人骗局",
-      "source": "如东财经",
+      "title": "-网络热点-平台快3群带人骗局-如东财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -54928,24 +54780,25 @@
         ],
         "totalOccurrences": 46
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026往事辑纂：1分快3赚钱平台推荐大全--新知财经.md",
-      "relativePath": "2026往事辑纂：1分快3赚钱平台推荐大全--新知财经.md",
+      "filename": "2026-往事辑纂-1分快3赚钱平台推荐大全-新知财经.md",
+      "relativePath": "2026/2026-往事辑纂-1分快3赚钱平台推荐大全-新知财经.md",
       "sizeBytes": 3825,
       "sha256": "83b44186e1e38eeb105fb81b8ab053ae9015a1ef7fce24995a99a88c72c6d968",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026往事辑纂：1分快3赚钱平台推荐大全--新知财经",
+      "stem": "2026-往事辑纂-1分快3赚钱平台推荐大全-新知财经",
       "normalizedStem": "2026往事辑纂1分快3赚钱平台推荐大全新知财经",
       "detectedYear": 2026,
-      "title": "往事辑纂：1分快3赚钱平台推荐大全",
-      "source": "新知财经",
+      "title": "-往事辑纂-1分快3赚钱平台推荐大全-新知财经",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -55082,24 +54935,25 @@
         ],
         "totalOccurrences": 48
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026文档汇辑：快3赚钱平台网站--亚马逊回放.md",
-      "relativePath": "2026文档汇辑：快3赚钱平台网站--亚马逊回放.md",
+      "filename": "2026-文档汇辑-快3赚钱平台网站-亚马逊回放.md",
+      "relativePath": "2026/2026-文档汇辑-快3赚钱平台网站-亚马逊回放.md",
       "sizeBytes": 3818,
       "sha256": "23c5024d50b3827c5971fb5aa161ad9c9a1602ddd933027bad57fc1ca560f9c0",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026文档汇辑：快3赚钱平台网站--亚马逊回放",
+      "stem": "2026-文档汇辑-快3赚钱平台网站-亚马逊回放",
       "normalizedStem": "2026文档汇辑快3赚钱平台网站亚马逊回放",
       "detectedYear": 2026,
-      "title": "文档汇辑：快3赚钱平台网站",
-      "source": "亚马逊回放",
+      "title": "-文档汇辑-快3赚钱平台网站-亚马逊回放",
+      "source": null,
       "hasYearPrefix": true,
-      "hasSourceSuffix": true,
+      "hasSourceSuffix": false,
       "recoveredFromInvisibleChars": false,
       "bodyYear": 2026,
       "updatedAt": "2026-09-06T15:28:20",
@@ -55229,22 +55083,178 @@
         ],
         "totalOccurrences": 45
       },
-      "isDuplicateStem": false
+      "isDuplicateStem": false,
+      "bucket": "2026"
     },
     {
-      "filename": "2026文稿摘汇：快3带赚计划--优酷札记.md",
-      "relativePath": "2026文稿摘汇：快3带赚计划--优酷札记.md",
+      "filename": "2026-文稿摘汇-快3带赚计划-优酷札记.md",
+      "relativePath": "2026/2026-文稿摘汇-快3带赚计划-优酷札记.md",
       "sizeBytes": 3836,
       "sha256": "7ebcb5ea4bf3b8b3747efdf7fa46fe4a5332555eb74d698ab33d2f111c74d706",
       "encoding": "utf-8",
       "validUtf8": true,
       "hasBom": false,
       "lineEndings": "crlf",
-      "stem": "2026文稿摘汇：快3带赚计划--优酷札记",
+      "stem": "2026-文稿摘汇-快3带赚计划-优酷札记",
       "normalizedStem": "2026文稿摘汇快3带赚计划优酷札记",
       "detectedYear": 2026,
-      "title": "文稿摘汇：快3带赚计划",
-      "source": "优酷札记",
+      "title": "-文稿摘汇-快3带赚计划-优酷札记",
+      "source": null,
+      "hasYearPrefix": true,
+      "hasSourceSuffix": false,
+      "recoveredFromInvisibleChars": false,
+      "bodyYear": 2026,
+      "updatedAt": "2026-09-06T15:28:20",
+      "yearMismatch": false,
+      "suspiciousUnicode": {
+        "filename": [],
+        "content": [
+          {
+            "codePoint": "U+0332",
+            "char": "̲",
+            "category": "combining",
+            "label": "combining-diacritical-mark",
+            "count": 24
+          },
+          {
+            "codePoint": "U+1D5D9",
+            "char": "𝗙",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D5DB",
+            "char": "𝗛",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D5F0",
+            "char": "𝗰",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D7EF",
+            "char": "𝟯",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D7F2",
+            "char": "𝟲",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 2
+          },
+          {
+            "codePoint": "U+FEFF",
+            "char": "﻿",
+            "category": "bom",
+            "label": "byte-order-mark / zero-width-no-break-space",
+            "count": 2
+          },
+          {
+            "codePoint": "U+1D405",
+            "char": "𝐅",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D407",
+            "char": "𝐇",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D408",
+            "char": "𝐈",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D40F",
+            "char": "𝐏",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D415",
+            "char": "𝐕",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D5DC",
+            "char": "𝗜",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D5E3",
+            "char": "𝗣",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D5E9",
+            "char": "𝗩",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D7D3",
+            "char": "𝟓",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D7D7",
+            "char": "𝟗",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          },
+          {
+            "codePoint": "U+1D7F5",
+            "char": "𝟵",
+            "category": "math-alphanumeric",
+            "label": "mathematical-alphanumeric-symbol",
+            "count": 1
+          }
+        ],
+        "totalOccurrences": 47
+      },
+      "isDuplicateStem": false,
+      "bucket": "2026"
+    },
+    {
+      "filename": "2026-稳健方法-快3赚钱平台如何赚钱-凤凰投资.md",
+      "relativePath": "2026/2026-稳健方法-快3赚钱平台如何赚钱-凤凰投资.md",
+      "sizeBytes": 3831,
+      "sha256": "f3092f7e1ebfb25ee0d0402f80c705621fa81f4a7b670871c5a27c01fc0d1ffa",
+      "encoding": "utf-8",
+      "validUtf8": true,
+      "hasBom": false,
+      "lineEndings": "crlf",
+      "stem": "2026-稳健方法-快3赚钱平台如何赚钱-凤凰投资",
+      "normalizedStem": "2026稳健方法快3赚钱平台如何赚钱凤凰投资",
+      "detectedYear": 2026,
+      "title": "-稳健方法-快3赚钱平台如何赚钱-凤凰投资",
+      "source": null,
       "hasYearPrefix": true,
       "hasSourceSuffix": true,
       "recoveredFromInvisibleChars": false,
